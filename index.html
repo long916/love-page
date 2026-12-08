@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff4f87">
+  <title>Một điều tớ muốn nói 💌</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: #52213f;
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe478 0, transparent 26%),
+        radial-gradient(ellipse at 88% 16%, #ff94b7 0, transparent 31%),
+        radial-gradient(ellipse at 78% 88%, #9cebd9 0, transparent 30%),
+        linear-gradient(135deg, #fff5d8 0%, #ffd1df 52%, #e8caff 100%);
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 48px 20px;
+      isolation: isolate;
+    }
+
+    .glow {
+      position: fixed;
+      z-index: -1;
+      width: 340px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .33);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .glow-one { top: -190px; left: -100px; }
+    .glow-two { right: -180px; bottom: -180px; width: 460px; }
+
+    .confession-card {
+      position: relative;
+      width: min(100%, 590px);
+      padding: clamp(32px, 7vw, 58px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .78);
+      border-radius: 32px;
+      background: rgba(255, 255, 255, .73);
+      box-shadow: 0 24px 80px rgba(139, 52, 97, .18), inset 0 1px 0 #fff;
+      text-align: center;
+      backdrop-filter: blur(18px);
+      animation: arrive .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .confession-card::before,
+    .confession-card::after {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .confession-card::before {
+      top: -110px;
+      left: -70px;
+      background: #ffe889;
+      opacity: .48;
+    }
+
+    .confession-card::after {
+      right: -100px;
+      bottom: -120px;
+      background: #ff9fca;
+      opacity: .38;
+    }
+
+    .eyebrow {
+      position: relative;
+      margin: 0 0 18px;
+      color: #d34b79;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .heart-stamp {
+      display: grid;
+      width: 94px;
+      height: 94px;
+      margin: 0 auto 20px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ff799f, #f14688);
+      box-shadow: 0 12px 26px rgba(241, 70, 136, .3);
+      font-size: 3.2rem;
+      transform: rotate(-7deg);
+      animation: heartbeat 2s ease-in-out infinite;
+    }
+
+    h1 {
+      position: relative;
+      margin: 0;
+      color: #79264f;
+      font-size: clamp(2.2rem, 8vw, 3.5rem);
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    .intro {
+      position: relative;
+      max-width: 390px;
+      margin: 18px auto 0;
+      color: #805c70;
+      font-size: 1.04rem;
+      line-height: 1.8;
+    }
+
+    .note {
+      position: relative;
+      margin: 28px 0 26px;
+      padding: 19px 21px;
+      border: 1px dashed rgba(216, 92, 136, .3);
+      border-radius: 18px;
+      background: rgba(255, 243, 248, .82);
+      color: #723b58;
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+
+    .note strong { color: #d44779; }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 52px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-3px); }
+    .button:focus-visible { outline: 3px solid #73254f; outline-offset: 4px; }
+
+    .button-yes {
+      color: white;
+      background: linear-gradient(100deg, #fa5687, #e83c8d);
+      box-shadow: 0 10px 22px rgba(232, 60, 141, .28);
+    }
+
+    .button-yes:hover { box-shadow: 0 14px 28px rgba(232, 60, 141, .38); }
+
+    .button-later {
+      color: #914b6c;
+      border: 1px solid rgba(211, 75, 121, .18);
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .reply {
+      position: relative;
+      min-height: 28px;
+      margin: 20px 0 0;
+      color: #bb3670;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .toolbar,
+    .feature-actions,
+    .letter-navigation,
+    .gallery-navigation {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .toolbar { margin: 0 0 20px; }
+
+    .music-status {
+      position: relative;
+      margin: -12px 0 18px;
+      color: #a34a70;
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .small-button,
+    .feature-panel button {
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 1px solid rgba(211, 75, 121, .2);
+      border-radius: 999px;
+      color: #914b6c;
+      background: rgba(255, 255, 255, .82);
+      cursor: pointer;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .small-button:hover,
+    .feature-panel button:hover { background: #fff0f5; }
+    .small-button:focus-visible,
+    .feature-panel button:focus-visible,
+    .feature-panel input:focus-visible {
+      outline: 3px solid #73254f;
+      outline-offset: 3px;
+    }
+
+    .daily-message {
+      position: relative;
+      margin: 18px 0 0;
+      color: #a34a70;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .feature-panel {
+      position: relative;
+      margin: 18px 0 0;
+      padding: 17px;
+      border: 1px solid rgba(216, 92, 136, .2);
+      border-radius: 18px;
+      background: rgba(255, 243, 248, .78);
+      color: #723b58;
+      line-height: 1.65;
+    }
+
+    .feature-panel h2 {
+      margin: 0 0 10px;
+      color: #9c3562;
+      font-size: 1.1rem;
+    }
+
+    .feature-panel p { margin: 8px 0; }
+    .feature-panel[hidden] { display: none; }
+
+    .letter-page { min-height: 76px; }
+    .letter-navigation { margin-top: 12px; }
+    .letter-count { min-width: 62px; font-size: .9rem; }
+
+    .feature-panel input[type="date"],
+    .feature-panel input[type="file"],
+    .feature-panel input[type="email"],
+    .feature-panel input[type="password"],
+    .feature-panel input[type="text"] {
+      max-width: 100%;
+      margin: 8px 0;
+      padding: 9px 12px;
+      border: 1px solid rgba(211, 75, 121, .25);
+      border-radius: 10px;
+      color: inherit;
+      font: inherit;
+    }
+
+    .admin-controls {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(216, 92, 136, .2);
+    }
+
+    .admin-controls[hidden],
+    .admin-panel[hidden] { display: none; }
+
+    .admin-panel { margin: 0 0 18px; }
+
+    .admin-login-form {
+      display: grid;
+      max-width: 360px;
+      margin: 0 auto;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .admin-login-form[hidden],
+    .admin-session[hidden] { display: none; }
+
+    .admin-panel label {
+      margin: 0;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .admin-panel input[type="email"],
+    .admin-panel input[type="password"] {
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      margin: 0 0 5px;
+    }
+
+    .admin-login-form button { width: 100%; min-height: 46px; }
+
+    .admin-session {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .admin-session-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .admin-session p { margin: 0 0 4px; }
+    #admin-status { margin: 14px 0 0; font-size: .9rem; }
+    #change-password-panel { scroll-margin-top: 24px; }
+    #change-password-status { min-height: 1.5em; }
+
+    .gallery-frame {
+      display: grid;
+      min-height: 130px;
+      margin: 12px 0;
+      overflow: hidden;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .7);
+    }
+
+    .gallery-frame img {
+      display: block;
+      max-width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    .gallery-frame figure { margin: 0; padding: 10px; }
+    .gallery-frame figcaption { margin-top: 8px; font-size: .9rem; }
+
+    .gallery-navigation:empty { display: none; }
+
+    .signature {
+      position: relative;
+      margin: 26px 0 0;
+      color: #a47d91;
+      font-size: .88rem;
+    }
+
+    .sparkle {
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      animation: float-up var(--duration, 8s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: .72;
+    }
+
+    .burst-heart {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      animation: burst 1.45s ease-out forwards;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 3;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confetti-burst 1.8s ease-out forwards;
+    }
+
+    body[data-theme="dark"] {
+      color: #f7eaf0;
+      background:
+        radial-gradient(ellipse at 12% 18%, #533145 0, transparent 26%),
+        radial-gradient(ellipse at 88% 16%, #563248 0, transparent 31%),
+        linear-gradient(135deg, #211a2b 0%, #382337 52%, #25223f 100%);
+    }
+
+    body[data-theme="dark"] .confession-card {
+      border-color: rgba(255, 255, 255, .15);
+      background: rgba(42, 33, 49, .88);
+    }
+
+    body[data-theme="dark"] h1,
+    body[data-theme="dark"] .feature-panel h2 { color: #ffb6d0; }
+    body[data-theme="dark"] .intro,
+    body[data-theme="dark"] .signature,
+    body[data-theme="dark"] .daily-message,
+    body[data-theme="dark"] .music-status { color: #e2bfd0; }
+    body[data-theme="dark"] .note,
+    body[data-theme="dark"] .feature-panel {
+      border-color: rgba(255, 182, 208, .2);
+      background: rgba(74, 48, 69, .8);
+      color: #f5dfeb;
+    }
+
+    body[data-theme="dark"] .small-button,
+    body[data-theme="dark"] .feature-panel button {
+      border-color: rgba(255, 182, 208, .25);
+      color: #ffe2ed;
+      background: #4a3045;
+    }
+
+    body[data-theme="dark"] .feature-panel input {
+      border-color: rgba(255, 182, 208, .25);
+      color: #ffe2ed;
+      background: #38283a;
+    }
+
+    body[data-theme="dark"] .gallery-frame { background: rgba(28, 22, 34, .7); }
+    body[data-theme="dark"] .reply { color: #ffb6d0; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(22px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: rotate(-7deg) scale(1); }
+      8% { transform: rotate(-7deg) scale(1.09); }
+      16% { transform: rotate(-7deg) scale(1); }
+      24% { transform: rotate(-7deg) scale(1.07); }
+      32% { transform: rotate(-7deg) scale(1); }
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(105vh) rotate(0deg); }
+      100% { transform: translateY(-12vh) rotate(28deg); }
+    }
+
+    @keyframes burst {
+      0% { opacity: 0; transform: translate(0, 0) scale(.45); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4) rotate(var(--r)); }
+    }
+
+    @keyframes confetti-burst {
+      0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.5); }
+      12% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.8); }
+    }
+
+    @media (max-width: 420px) {
+      .page { padding: 24px 14px; }
+      .confession-card { border-radius: 26px; }
+      .buttons { flex-direction: column; }
+      .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="glow glow-one" aria-hidden="true"></span>
+    <span class="glow glow-two" aria-hidden="true"></span>
+
+    <article class="confession-card" aria-labelledby="headline">
+      <p class="eyebrow">Có điều ni muốn nói với cậu</p>
+      <div class="toolbar">
+        <button class="small-button" id="music-button" type="button" aria-pressed="false">♫ Đang thử bật nhạc...</button>
+        <button class="small-button" id="theme-button" type="button" aria-pressed="false">🌙 Giao diện tối</button>
+        <button class="small-button" id="admin-toggle" type="button" aria-expanded="false" aria-controls="admin-panel">🔐 Admin</button>
+      </div>
+      <p class="music-status" id="music-status" aria-live="polite"></p>
+      <section class="feature-panel admin-panel" id="admin-panel" aria-label="Đăng nhập admin" hidden>
+        <form class="admin-login-form" id="admin-login-form">
+          <label for="admin-email">Tên đăng nhập</label>
+          <input id="admin-email" type="text" autocomplete="username" placeholder="Long" required>
+          <label for="admin-password">Mật khẩu</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+          <button type="submit">Đăng nhập</button>
+        </form>
+        <div class="admin-session" id="admin-session" hidden>
+          <p>Đã đăng nhập với quyền admin.</p>
+          <div class="admin-session-actions">
+            <button id="go-change-password" type="button">🔑 Đổi mật khẩu</button>
+            <button id="admin-logout" type="button">Đăng xuất</button>
+          </div>
+        </div>
+        <p id="admin-status" aria-live="polite">Đăng nhập bằng tài khoản đã được cấp quyền admin.</p>
+      </section>
+      <div class="heart-stamp" aria-hidden="true">💌</div>
+      <h1 id="headline">Mình thương cậu!</h1>
+      <p class="intro">Có điều ni muốn nói với cậu lâu rồi, hôm ni lấy hết can đảm nói ra nì...</p>
+      <p class="daily-message" id="daily-message" aria-live="polite"></p>
+
+      <p class="note">
+        Từ ngày gặp cậu, ngày mô cũng thấy <strong>vui hơn một chút</strong>.
+        Ni thương nụ cười của cậu, thương những lần mình ngồi nói chuyện — và mong
+        được cùng cậu đi thêm nhiều chặng đường thiệt đẹp. 🌷
+      </p>
+
+      <div class="buttons">
+        <button class="button button-yes" id="yes-button" type="button">Mình cũng thương cậu 💖</button>
+        <button class="button button-later" id="later-button" type="button" aria-expanded="false" aria-controls="reply-options">Để mình nghĩ chút nghe 🌼</button>
+        <button class="button button-later" id="letter-button" type="button" aria-expanded="false" aria-controls="secret-letter">Mở thư bí mật 💌</button>
+      </div>
+      <div class="feature-panel" id="reply-options" hidden>
+        <p>Không sao đâu, cậu cứ chọn lúc nào thấy thoải mái:</p>
+        <div class="feature-actions">
+          <button type="button" data-reply="mai">Ngày mai 🌤️</button>
+          <button type="button" data-reply="cuoi-tuan">Cuối tuần 🌷</button>
+          <button type="button" data-reply="san-sang">Khi mình sẵn sàng 💛</button>
+        </div>
+      </div>
+      <section class="feature-panel" id="secret-letter" aria-label="Thư bí mật" hidden>
+        <p class="letter-page" id="letter-page" aria-live="polite"></p>
+        <div class="letter-navigation">
+          <button id="letter-previous" type="button">← Trang trước</button>
+          <span class="letter-count" id="letter-count" aria-live="polite"></span>
+          <button id="letter-next" type="button">Trang sau →</button>
+        </div>
+      </section>
+      <details class="feature-panel">
+        <summary>Album ảnh kỷ niệm 📷</summary>
+        <p id="album-status" aria-live="polite">Đang tải album...</p>
+        <div class="gallery-frame" id="gallery-frame"><p>Ảnh của hai đứa sẽ hiện ở đây ✨</p></div>
+        <div class="gallery-navigation" id="gallery-navigation"></div>
+        <div class="admin-controls" id="album-admin-controls" hidden>
+          <label for="photo-input">Thêm ảnh:</label>
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Chọn ảnh kỷ niệm">
+          <label for="photo-caption">Chú thích ảnh:</label>
+          <input id="photo-caption" type="text" maxlength="100" placeholder="Một khoảnh khắc đáng nhớ ✨">
+          <div class="feature-actions">
+            <button id="upload-photo" type="button">Tải ảnh lên</button>
+            <button id="save-caption" type="button" disabled>Lưu chú thích</button>
+            <button id="delete-photo" type="button" disabled>Xóa ảnh đang xem</button>
+          </div>
+        </div>
+      </details>
+      <details class="feature-panel">
+        <summary>Đếm ngược đến buổi hẹn 📅</summary>
+        <p id="countdown" aria-live="polite">Đang tải ngày hẹn...</p>
+        <div class="admin-controls" id="date-admin-controls" hidden>
+          <label for="date-input">Đặt ngày hẹn:</label>
+          <input id="date-input" type="date">
+          <button id="date-button" type="button">Lưu ngày hẹn</button>
+        </div>
+      </details>
+      <p class="reply" id="reply" aria-live="polite"></p>
+      <p class="signature">Cậu trả lời răng, ni cũng quý cậu nhiều lắm ✨</p>
+      <section class="feature-panel admin-panel" id="change-password-panel" aria-labelledby="change-password-heading" hidden>
+        <h2 id="change-password-heading">Đổi mật khẩu admin 🔐</h2>
+        <p>Nhập mật khẩu mới hai lần để cập nhật tài khoản.</p>
+        <form class="admin-login-form" id="change-password-form">
+          <label for="new-admin-password">Mật khẩu mới</label>
+          <input id="new-admin-password" type="password" autocomplete="new-password" minlength="8" required>
+          <label for="confirm-admin-password">Nhập lại mật khẩu mới</label>
+          <input id="confirm-admin-password" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="submit">Đổi mật khẩu</button>
+        </form>
+        <p id="change-password-status" aria-live="polite"></p>
+      </section>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Use the public anon key here, never the service_role key.
+    const SUPABASE_URL = "https://mbibbrtfkugsvkhupfxb.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_AMZoADouRqfL4MaJH8Y86A_IYV-TEbW";
+    const reply = document.querySelector("#reply");
+    const yesButton = document.querySelector("#yes-button");
+    const laterButton = document.querySelector("#later-button");
+    const replyOptions = document.querySelector("#reply-options");
+    const letterButton = document.querySelector("#letter-button");
+    const secretLetter = document.querySelector("#secret-letter");
+    const letterPage = document.querySelector("#letter-page");
+    const letterCount = document.querySelector("#letter-count");
+    const letterPages = [
+      "Có những ngày bình thường bỗng vui hơn chỉ vì được gặp cậu 🌷",
+      "Mình quý cách cậu cười, cách cậu lắng nghe và làm mọi người thấy dễ chịu 💛",
+      "Cảm ơn cậu đã đọc đến đây. Dù câu trả lời là gì, mình vẫn trân trọng cậu 💌"
+    ];
+    let activeLetterPage = 0;
+    let musicContext;
+    let musicTimer;
+    let supabaseClient;
+    let isSiteAdmin = false;
+    let albumItems = [];
+    let activePhoto = 0;
+    const decorations = ["💗", "✨", "🌸", "💕", "⭐", "🌷"];
+
+    const dailyMessages = [
+      "Gặp cậu là một trong những điều dễ thương nhất ngày hôm nay 💌",
+      "Chúc cậu một ngày dịu dàng như nụ cười của cậu 🌷",
+      "Có cậu, những điều nhỏ xíu cũng thành đáng nhớ ✨",
+      "Mong hôm nay cậu nhận được thật nhiều niềm vui 💖",
+      "Một lời nhắn nhỏ gửi đến người đặc biệt nhất 🌼"
+    ];
+    document.querySelector("#daily-message").textContent =
+      dailyMessages[Math.floor(Math.random() * dailyMessages.length)];
+
+    const showLetterPage = () => {
+      letterPage.textContent = letterPages[activeLetterPage];
+      letterCount.textContent = `${activeLetterPage + 1} / ${letterPages.length}`;
+      document.querySelector("#letter-previous").disabled = activeLetterPage === 0;
+      document.querySelector("#letter-next").disabled = activeLetterPage === letterPages.length - 1;
+    };
+
+    const musicButton = document.querySelector("#music-button");
+    const musicStatus = document.querySelector("#music-status");
+
+    const stopMusic = () => {
+      window.clearInterval(musicTimer);
+      musicTimer = undefined;
+      if (musicContext) {
+        const contextToClose = musicContext;
+        musicContext = undefined;
+        contextToClose.close();
+      }
+    };
+
+    const startMusic = async () => {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        musicButton.textContent = "♫ Nhạc không hỗ trợ";
+        musicStatus.textContent = "Trình duyệt này chưa hỗ trợ phát nhạc.";
+        return;
+      }
+      try {
+        const context = new AudioContextClass();
+        await context.resume();
+        if (context.state !== "running") {
+          await context.close();
+          musicButton.textContent = "♫ Chạm để bật nhạc";
+          musicStatus.textContent = "Trình duyệt chặn tự phát. Chạm nút để bật nhạc nhé.";
+          return;
+        }
+
+        musicContext = context;
+        const melody = [
+          293.66, 369.99, 440, 587.33, 554.37, 493.88, 440, 369.99,
+          329.63, 392, 493.88, 440, 392, 329.63, 369.99, 293.66
+        ];
+        const harmonies = [
+          220, 293.66, 329.63, 440, 415.3, 369.99, 329.63, 293.66,
+          246.94, 293.66, 369.99, 329.63, 293.66, 246.94, 293.66, 220
+        ];
+        const bassNotes = [146.83, 123.47, 98, 110];
+        const masterVolume = context.createGain();
+        masterVolume.gain.value = .22;
+        masterVolume.connect(context.destination);
+        let noteIndex = 0;
+
+        const playTone = (frequency, startTime, duration, volume) => {
+          const oscillator = context.createOscillator();
+          const envelope = context.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          envelope.gain.setValueAtTime(.0001, startTime);
+          envelope.gain.exponentialRampToValueAtTime(volume, startTime + .08);
+          envelope.gain.exponentialRampToValueAtTime(.0001, startTime + duration);
+          oscillator.connect(envelope);
+          envelope.connect(masterVolume);
+          oscillator.addEventListener("ended", () => {
+            oscillator.disconnect();
+            envelope.disconnect();
+          }, { once: true });
+          oscillator.start(startTime);
+          oscillator.stop(startTime + duration + .02);
+        };
+
+        const playNextBeat = () => {
+          if (!musicContext) return;
+          const now = context.currentTime;
+          playTone(melody[noteIndex % melody.length], now, 1.05, .16);
+          playTone(harmonies[noteIndex % harmonies.length], now, .92, .045);
+          if (noteIndex % 4 === 0) {
+            playTone(bassNotes[Math.floor(noteIndex / 4) % bassNotes.length], now, 1.8, .075);
+          }
+          noteIndex += 1;
+        };
+
+        playNextBeat();
+        musicTimer = window.setInterval(playNextBeat, 650);
+        musicButton.textContent = "♫ Tắt nhạc";
+        musicButton.setAttribute("aria-pressed", "true");
+        musicStatus.textContent = "Nhạc tình cảm đang phát 🎶";
+      } catch (error) {
+        stopMusic();
+        if (error.name === "NotAllowedError") {
+          musicButton.textContent = "♫ Chạm để bật nhạc";
+          musicStatus.textContent = "Trình duyệt chặn tự phát. Chạm nút để bật nhạc nhé.";
+          return;
+        }
+        musicButton.textContent = "♫ Thử bật nhạc lại";
+        musicStatus.textContent = "Không bật được nhạc. Hãy kiểm tra quyền âm thanh của trình duyệt.";
+        console.error("Không thể khởi tạo nhạc nền:", error);
+      }
+    };
+
+    musicButton.addEventListener("click", async () => {
+      if (musicContext) {
+        stopMusic();
+        musicButton.textContent = "♫ Bật nhạc";
+        musicButton.setAttribute("aria-pressed", "false");
+        musicStatus.textContent = "Nhạc đã tắt.";
+        return;
+      }
+      await startMusic();
+    });
+
+    startMusic();
+
+    document.querySelector("#theme-button").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const isDark = document.body.dataset.theme !== "dark";
+      document.body.dataset.theme = isDark ? "dark" : "light";
+      button.textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+      button.setAttribute("aria-pressed", String(isDark));
+    });
+
+    decorations.forEach((decoration, index) => {
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.setAttribute("aria-hidden", "true");
+      sparkle.textContent = decoration;
+      sparkle.style.left = `${8 + ((index * 17) % 87)}%`;
+      sparkle.style.setProperty("--duration", `${8 + (index % 4) * 2}s`);
+      sparkle.style.setProperty("--delay", `${-index * 1.7}s`);
+      sparkle.style.fontSize = `${16 + (index % 3) * 8}px`;
+      document.body.append(sparkle);
+    });
+
+    yesButton.addEventListener("click", () => {
+      reply.textContent = "Trời ơi, cậu làm tim ni nở hoa mất rồi! Bữa mô mình đi chơi nghe? 🌸";
+      for (let index = 0; index < 24; index += 1) {
+        const heart = document.createElement("span");
+        const angle = (Math.PI * 2 * index) / 24;
+        const distance = 90 + Math.random() * 150;
+        heart.className = "burst-heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = index % 3 === 0 ? "✨" : "💖";
+        heart.style.left = `${yesButton.getBoundingClientRect().left + yesButton.offsetWidth / 2}px`;
+        heart.style.top = `${yesButton.getBoundingClientRect().top + yesButton.offsetHeight / 2}px`;
+        heart.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+        heart.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+        heart.style.setProperty("--r", `${Math.random() * 70 - 35}deg`);
+        heart.style.fontSize = `${16 + Math.random() * 16}px`;
+        document.body.append(heart);
+        heart.addEventListener("animationend", () => heart.remove(), { once: true });
+      }
+      const colors = ["#ff5b91", "#ffd166", "#8bd3dd", "#cdb4db", "#a8df8e"];
+      for (let index = 0; index < 36; index += 1) {
+        const confetti = document.createElement("span");
+        const angle = (Math.PI * 2 * index) / 36;
+        const distance = 100 + Math.random() * 190;
+        confetti.className = "confetti";
+        confetti.setAttribute("aria-hidden", "true");
+        confetti.style.left = `${yesButton.getBoundingClientRect().left + yesButton.offsetWidth / 2}px`;
+        confetti.style.top = `${yesButton.getBoundingClientRect().top + yesButton.offsetHeight / 2}px`;
+        confetti.style.backgroundColor = colors[index % colors.length];
+        confetti.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+        confetti.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+        confetti.style.setProperty("--r", `${Math.random() * 720 - 360}deg`);
+        document.body.append(confetti);
+        confetti.addEventListener("animationend", () => confetti.remove(), { once: true });
+      }
+    });
+
+    laterButton.addEventListener("click", () => {
+      const isExpanded = laterButton.getAttribute("aria-expanded") === "true";
+      laterButton.setAttribute("aria-expanded", String(!isExpanded));
+      replyOptions.hidden = isExpanded;
+      reply.textContent = isExpanded ? "" : "Ừ, cậu cứ thong thả nghĩ nghe 🌷";
+    });
+
+    replyOptions.querySelectorAll("[data-reply]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const responses = {
+          mai: "Được nè, mai mình lại nói chuyện nhé 🌤️",
+          "cuoi-tuan": "Vậy cuối tuần mình chờ tin vui của cậu nha 🌷",
+          "san-sang": "Cứ từ từ, khi nào sẵn sàng thì nói mình nghe 💛"
+        };
+        reply.textContent = responses[button.dataset.reply];
+        replyOptions.hidden = true;
+        laterButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    letterButton.addEventListener("click", () => {
+      const isExpanded = letterButton.getAttribute("aria-expanded") === "true";
+      letterButton.setAttribute("aria-expanded", String(!isExpanded));
+      letterButton.textContent = isExpanded ? "Mở thư bí mật 💌" : "Đóng thư 💌";
+      secretLetter.hidden = isExpanded;
+      if (!isExpanded) showLetterPage();
+    });
+
+    document.querySelector("#letter-previous").addEventListener("click", () => {
+      activeLetterPage = Math.max(0, activeLetterPage - 1);
+      showLetterPage();
+    });
+
+    document.querySelector("#letter-next").addEventListener("click", () => {
+      activeLetterPage = Math.min(letterPages.length - 1, activeLetterPage + 1);
+      showLetterPage();
+    });
+
+    const adminToggle = document.querySelector("#admin-toggle");
+    const adminPanel = document.querySelector("#admin-panel");
+    const adminLoginForm = document.querySelector("#admin-login-form");
+    const adminSession = document.querySelector("#admin-session");
+    const goChangePasswordButton = document.querySelector("#go-change-password");
+    const changePasswordPanel = document.querySelector("#change-password-panel");
+    const adminStatus = document.querySelector("#admin-status");
+    const albumStatus = document.querySelector("#album-status");
+    const albumFrame = document.querySelector("#gallery-frame");
+    const albumNavigation = document.querySelector("#gallery-navigation");
+    const albumControls = document.querySelector("#album-admin-controls");
+    const photoInput = document.querySelector("#photo-input");
+    const photoCaption = document.querySelector("#photo-caption");
+    const uploadPhotoButton = document.querySelector("#upload-photo");
+    const saveCaptionButton = document.querySelector("#save-caption");
+    const deletePhotoButton = document.querySelector("#delete-photo");
+    const dateInput = document.querySelector("#date-input");
+    const dateControls = document.querySelector("#date-admin-controls");
+    const countdown = document.querySelector("#countdown");
+    let countdownTimer;
+    let eventDate;
+
+    const setAdminAccess = (enabled) => {
+      isSiteAdmin = enabled;
+      adminLoginForm.hidden = enabled;
+      adminSession.hidden = !enabled;
+      goChangePasswordButton.hidden = !enabled;
+      changePasswordPanel.hidden = true;
+      albumControls.hidden = !enabled;
+      dateControls.hidden = !enabled;
+      albumStatus.textContent = enabled
+        ? "Đã đăng nhập admin. Có thể thêm, sửa chú thích hoặc xóa ảnh."
+        : albumItems.length ? `${albumItems.length} ảnh kỷ niệm.` : "Album chưa có ảnh.";
+    };
+
+    adminToggle.addEventListener("click", () => {
+      const isExpanded = adminToggle.getAttribute("aria-expanded") === "true";
+      adminToggle.setAttribute("aria-expanded", String(!isExpanded));
+      adminPanel.hidden = isExpanded;
+    });
+
+    goChangePasswordButton.addEventListener("click", () => {
+      if (!isSiteAdmin) return;
+      changePasswordPanel.hidden = false;
+      changePasswordPanel.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+      document.querySelector("#new-admin-password").focus({ preventScroll: true });
+    });
+
+    const renderAlbum = () => {
+      albumFrame.replaceChildren();
+      albumNavigation.replaceChildren();
+      const currentItem = albumItems[activePhoto];
+      if (!currentItem) {
+        const placeholder = document.createElement("p");
+        placeholder.textContent = "Album chưa có ảnh kỷ niệm 📷";
+        albumFrame.append(placeholder);
+        photoCaption.value = "";
+        saveCaptionButton.disabled = true;
+        deletePhotoButton.disabled = true;
+        return;
+      }
+
+      const { data } = supabaseClient.storage.from("memories").getPublicUrl(currentItem.storage_path);
+      const image = document.createElement("img");
+      image.src = data.publicUrl;
+      image.alt = currentItem.caption || `Ảnh kỷ niệm ${activePhoto + 1}`;
+      image.addEventListener("error", () => {
+        albumStatus.textContent = "Không tải được ảnh. Hãy thử tải lại trang.";
+      }, { once: true });
+      const figure = document.createElement("figure");
+      const caption = document.createElement("figcaption");
+      caption.textContent = currentItem.caption || "Một khoảnh khắc đáng nhớ ✨";
+      figure.append(image, caption);
+      albumFrame.append(figure);
+      photoCaption.value = currentItem.caption || "";
+      saveCaptionButton.disabled = true;
+      deletePhotoButton.disabled = !isSiteAdmin;
+
+      if (albumItems.length > 1) {
+        const previous = document.createElement("button");
+        previous.type = "button";
+        previous.textContent = "Ảnh trước";
+        previous.addEventListener("click", () => {
+          activePhoto = (activePhoto - 1 + albumItems.length) % albumItems.length;
+          renderAlbum();
+        });
+        const counter = document.createElement("span");
+        counter.textContent = `${activePhoto + 1} / ${albumItems.length}`;
+        const next = document.createElement("button");
+        next.type = "button";
+        next.textContent = "Ảnh tiếp";
+        next.addEventListener("click", () => {
+          activePhoto = (activePhoto + 1) % albumItems.length;
+          renderAlbum();
+        });
+        albumNavigation.append(previous, counter, next);
+      }
+    };
+
+    const loadAlbum = async () => {
+      const currentId = albumItems[activePhoto] && albumItems[activePhoto].id;
+      const { data, error } = await supabaseClient
+        .from("memories")
+        .select("id, storage_path, caption, created_at")
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      if (!data) throw new Error("Supabase không trả về danh sách ảnh.");
+      albumItems = data;
+      const preservedIndex = albumItems.findIndex((item) => item.id === currentId);
+      activePhoto = preservedIndex >= 0 ? preservedIndex : 0;
+      renderAlbum();
+      albumStatus.textContent = albumItems.length
+        ? `${albumItems.length} ảnh kỷ niệm.`
+        : "Album chưa có ảnh.";
+    };
+
+    const updateCountdown = () => {
+      if (!eventDate) {
+        countdown.textContent = "Chưa có ngày hẹn được đặt.";
+        return;
+      }
+      const [year, month, day] = eventDate.split("-").map(Number);
+      const targetDay = Date.UTC(year, month - 1, day);
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((targetDay - today) / 86400000);
+      countdown.textContent = days > 1
+        ? `Còn ${days} ngày nữa là đến buổi hẹn 💖`
+        : days === 1
+          ? "Ngày mai mình gặp nhau rồi! 🌷"
+          : days === 0
+            ? "Hôm nay là ngày hẹn rồi! ✨"
+            : "Ngày hẹn này đã qua rồi. Chọn ngày khác nhé 🌼";
+    };
+
+    const loadCountdown = async () => {
+      const { data, error } = await supabaseClient
+        .from("event_date")
+        .select("event_date")
+        .eq("id", 1)
+        .maybeSingle();
+      if (error) throw error;
+      eventDate = data ? data.event_date : null;
+      dateInput.value = eventDate || "";
+      updateCountdown();
+      window.clearInterval(countdownTimer);
+      countdownTimer = window.setInterval(updateCountdown, 60000);
+    };
+
+    const refreshAdminData = async () => {
+      try {
+        await Promise.all([loadAlbum(), loadCountdown()]);
+      } catch (error) {
+        adminStatus.textContent = `Không tải được dữ liệu: ${error.message}`;
+        console.error("Không thể tải dữ liệu album/ngày hẹn:", error);
+      }
+    };
+
+    const verifyAdmin = async (user) => {
+      const { data, error } = await supabaseClient.rpc("is_site_admin");
+      if (error) {
+        setAdminAccess(false);
+        adminStatus.textContent = `Không xác minh được quyền admin: ${error.message}`;
+        console.error("Không thể xác minh quyền admin:", error);
+        return false;
+      }
+      if (data !== true) {
+        await supabaseClient.auth.signOut();
+        setAdminAccess(false);
+        adminStatus.textContent = "Tài khoản này chưa được cấp quyền admin.";
+        return false;
+      }
+      setAdminAccess(true);
+      adminStatus.textContent = `Đã đăng nhập admin${user.email ? ` (${user.email})` : ""}.`;
+      await refreshAdminData();
+      return true;
+    };
+
+    const initializeSupabase = async () => {
+      if (!SUPABASE_URL.startsWith("https://") ||
+          !SUPABASE_ANON_KEY ||
+          SUPABASE_ANON_KEY.includes("YOUR_")) {
+        albumStatus.textContent = "Album cần được kết nối với Supabase.";
+        countdown.textContent = "Ngày hẹn sẽ hiện sau khi kết nối Supabase.";
+        adminStatus.textContent = "Cấu hình URL và anon key của Supabase để bật quyền admin.";
+        adminLoginForm.hidden = true;
+        return;
+      }
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        albumStatus.textContent = "Không tải được thư viện Supabase.";
+        countdown.textContent = "Không thể tải ngày hẹn.";
+        adminStatus.textContent = "Kiểm tra kết nối mạng rồi tải lại trang.";
+        adminLoginForm.hidden = true;
+        return;
+      }
+
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        await refreshAdminData();
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (data.session) await verifyAdmin(data.session.user);
+        supabaseClient.auth.onAuthStateChange((event) => {
+          if (event === "SIGNED_OUT") {
+            setAdminAccess(false);
+            adminStatus.textContent = "Đã đăng xuất.";
+          }
+        });
+      } catch (error) {
+        albumStatus.textContent = `Không kết nối được album: ${error.message}`;
+        countdown.textContent = "Không kết nối được ngày hẹn.";
+        adminStatus.textContent = `Không khởi tạo được Supabase: ${error.message}`;
+        console.error("Không thể khởi tạo Supabase:", error);
+      }
+    };
+
+    adminLoginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitButton = adminLoginForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      adminStatus.textContent = "Đang đăng nhập...";
+      try {
+        const loginName = document.querySelector("#admin-email").value.trim();
+        const loginEmail = loginName.toLowerCase() === "long"
+          ? "75long2k@gmail.com"
+          : loginName;
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: loginEmail,
+          password: document.querySelector("#admin-password").value
+        });
+        document.querySelector("#admin-password").value = "";
+        if (error) throw error;
+        if (!data.user) throw new Error("Không nhận được tài khoản đăng nhập.");
+        await verifyAdmin(data.user);
+      } catch (error) {
+        adminStatus.textContent = `Đăng nhập thất bại: ${error.message}`;
+        console.error("Đăng nhập admin thất bại:", error);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.querySelector("#change-password-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!isSiteAdmin) {
+        document.querySelector("#change-password-status").textContent =
+          "Hãy đăng nhập bằng tài khoản admin trước.";
+        return;
+      }
+
+      const form = event.currentTarget;
+      const newPassword = document.querySelector("#new-admin-password").value;
+      const confirmPassword = document.querySelector("#confirm-admin-password").value;
+      const status = document.querySelector("#change-password-status");
+      const submitButton = form.querySelector('button[type="submit"]');
+      if (newPassword.length < 8) {
+        status.textContent = "Mật khẩu mới cần có ít nhất 8 ký tự.";
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        status.textContent = "Hai mật khẩu chưa khớp nhau.";
+        return;
+      }
+
+      submitButton.disabled = true;
+      status.textContent = "Đang cập nhật mật khẩu...";
+      try {
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+        form.reset();
+        status.textContent = "Đã đổi mật khẩu thành công.";
+      } catch (error) {
+        status.textContent = `Không đổi được mật khẩu: ${error.message}`;
+        console.error("Không thể cập nhật mật khẩu admin:", error);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.querySelector("#admin-logout").addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        adminStatus.textContent = `Đăng xuất thất bại: ${error.message}`;
+        console.error("Đăng xuất admin thất bại:", error);
+        return;
+      }
+      setAdminAccess(false);
+      adminStatus.textContent = "Đã đăng xuất.";
+    });
+
+    uploadPhotoButton.addEventListener("click", async () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) {
+        albumStatus.textContent = "Hãy chọn một ảnh trước khi tải lên.";
+        return;
+      }
+      const extensions = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+        "image/gif": "gif"
+      };
+      if (!extensions[file.type] || file.size > 10485760) {
+        albumStatus.textContent = "Chỉ nhận ảnh JPG, PNG, WebP hoặc GIF tối đa 10 MB.";
+        return;
+      }
+
+      uploadPhotoButton.disabled = true;
+      albumStatus.textContent = "Đang tải ảnh lên...";
+      const storagePath = `${window.crypto.randomUUID()}.${extensions[file.type]}`;
+      try {
+        const { error: uploadError } = await supabaseClient.storage
+          .from("memories")
+          .upload(storagePath, file, { contentType: file.type, upsert: false });
+        if (uploadError) throw uploadError;
+
+        const { error: insertError } = await supabaseClient.from("memories").insert({
+          storage_path: storagePath,
+          caption: photoCaption.value.trim()
+        });
+        if (insertError) {
+          const { error: cleanupError } = await supabaseClient.storage
+            .from("memories")
+            .remove([storagePath]);
+          if (cleanupError) console.error("Không dọn được ảnh tải lên dở dang:", cleanupError);
+          throw insertError;
+        }
+
+        photoInput.value = "";
+        photoCaption.value = "";
+        await loadAlbum();
+      } catch (error) {
+        albumStatus.textContent = `Không tải được ảnh: ${error.message}`;
+        console.error("Không thể thêm ảnh vào album:", error);
+      } finally {
+        uploadPhotoButton.disabled = false;
+      }
+    });
+
+    photoCaption.addEventListener("input", () => {
+      const currentItem = albumItems[activePhoto];
+      saveCaptionButton.disabled = !isSiteAdmin || !currentItem ||
+        photoCaption.value.trim() === (currentItem.caption || "");
+    });
+
+    saveCaptionButton.addEventListener("click", async () => {
+      const currentItem = albumItems[activePhoto];
+      if (!currentItem || !isSiteAdmin) return;
+      saveCaptionButton.disabled = true;
+      const { error } = await supabaseClient
+        .from("memories")
+        .update({ caption: photoCaption.value.trim() })
+        .eq("id", currentItem.id);
+      if (error) {
+        saveCaptionButton.disabled = false;
+        albumStatus.textContent = `Không lưu được chú thích: ${error.message}`;
+        console.error("Không thể cập nhật chú thích ảnh:", error);
+        return;
+      }
+      await loadAlbum();
+      albumStatus.textContent = "Đã lưu chú thích ảnh.";
+    });
+
+    deletePhotoButton.addEventListener("click", async () => {
+      const currentItem = albumItems[activePhoto];
+      if (!currentItem || !isSiteAdmin ||
+          !window.confirm("Xóa ảnh này khỏi album? Hành động này không thể hoàn tác.")) return;
+      deletePhotoButton.disabled = true;
+      const { error: rowError } = await supabaseClient
+        .from("memories")
+        .delete()
+        .eq("id", currentItem.id);
+      if (rowError) {
+        deletePhotoButton.disabled = false;
+        albumStatus.textContent = `Không xóa được ảnh: ${rowError.message}`;
+        console.error("Không thể xóa ảnh khỏi album:", rowError);
+        return;
+      }
+      const { error: storageError } = await supabaseClient.storage
+        .from("memories")
+        .remove([currentItem.storage_path]);
+      if (storageError) {
+        albumStatus.textContent = "Ảnh đã được gỡ khỏi album nhưng chưa xóa được tệp lưu trữ.";
+        console.error("Không thể xóa tệp ảnh khỏi Supabase Storage:", storageError);
+      } else {
+        albumStatus.textContent = "Đã xóa ảnh khỏi album.";
+      }
+      await loadAlbum();
+    });
+
+    document.querySelector("#date-button").addEventListener("click", async () => {
+      if (!dateInput.value) {
+        countdown.textContent = "Cậu chọn ngày hẹn trước nha 📅";
+        return;
+      }
+      const { error } = await supabaseClient.from("event_date").upsert({
+        id: 1,
+        event_date: dateInput.value
+      }, { onConflict: "id" });
+      if (error) {
+        countdown.textContent = `Không lưu được ngày hẹn: ${error.message}`;
+        console.error("Không thể cập nhật ngày hẹn:", error);
+        return;
+      }
+      eventDate = dateInput.value;
+      updateCountdown();
+    });
+
+    supabaseClient = null;
+    initializeSupabase();
+  </script>
+</body>
+</html>
