@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ff4f87">
-  <title>Một điều tớ muốn nói 💌</title>
+  <title>Có điều ni muốn nói 💌</title>
   <style>
     :root {
       color-scheme: light;
@@ -516,27 +516,27 @@
         <p id="admin-status" aria-live="polite">Đăng nhập bằng tài khoản đã được cấp quyền admin.</p>
       </section>
       <div class="heart-stamp" aria-hidden="true">💌</div>
-      <h1 id="headline">Mình thương cậu!</h1>
-      <p class="intro">Có điều ni muốn nói với cậu lâu rồi, hôm ni lấy hết can đảm nói ra nì...</p>
+      <h1 id="headline">Ni thương cậu!</h1>
+      <p class="intro">Có điều ni muốn nói với cậu lâu rồi, mà cứ ngập ngừng mãi. Hôm ni, ni lấy hết can đảm nói ra nì...</p>
       <p class="daily-message" id="daily-message" aria-live="polite"></p>
 
       <p class="note">
         Từ ngày gặp cậu, ngày mô cũng thấy <strong>vui hơn một chút</strong>.
-        Ni thương nụ cười của cậu, thương những lần mình ngồi nói chuyện — và mong
-        được cùng cậu đi thêm nhiều chặng đường thiệt đẹp. 🌷
+        Ni thương nụ cười của cậu, thương những lần hai đứa ngồi chuyện trò — và mong
+        được cùng cậu đi thêm nhiều chặng đường thiệt đẹp, rứa thôi. 🌷
       </p>
 
       <div class="buttons">
-        <button class="button button-yes" id="yes-button" type="button">Mình cũng thương cậu 💖</button>
-        <button class="button button-later" id="later-button" type="button" aria-expanded="false" aria-controls="reply-options">Để mình nghĩ chút nghe 🌼</button>
+        <button class="button button-yes" id="yes-button" type="button">Ni cũng thương cậu 💖</button>
+        <button class="button button-later" id="later-button" type="button" aria-expanded="false" aria-controls="reply-options">Cho ni nghĩ chút nghe 🌼</button>
         <button class="button button-later" id="letter-button" type="button" aria-expanded="false" aria-controls="secret-letter">Mở thư bí mật 💌</button>
       </div>
       <div class="feature-panel" id="reply-options" hidden>
-        <p>Không sao đâu, cậu cứ chọn lúc nào thấy thoải mái:</p>
+        <p>Không sao mô, cậu cứ chọn lúc mô thấy thoải mái nghe:</p>
         <div class="feature-actions">
           <button type="button" data-reply="mai">Ngày mai 🌤️</button>
           <button type="button" data-reply="cuoi-tuan">Cuối tuần 🌷</button>
-          <button type="button" data-reply="san-sang">Khi mình sẵn sàng 💛</button>
+          <button type="button" data-reply="san-sang">Khi ni sẵn sàng 💛</button>
         </div>
       </div>
       <section class="feature-panel" id="secret-letter" aria-label="Thư bí mật" hidden>
@@ -574,7 +574,7 @@
         </div>
       </details>
       <p class="reply" id="reply" aria-live="polite"></p>
-      <p class="signature">Cậu trả lời răng, ni cũng quý cậu nhiều lắm ✨</p>
+      <p class="signature">Cậu trả lời răng, ni cũng quý cậu nhiều lắm nghe ✨</p>
       <section class="feature-panel admin-panel" id="change-password-panel" aria-labelledby="change-password-heading" hidden>
         <h2 id="change-password-heading">Đổi mật khẩu admin 🔐</h2>
         <p>Nhập mật khẩu mới hai lần để cập nhật tài khoản.</p>
@@ -604,9 +604,9 @@
     const letterPage = document.querySelector("#letter-page");
     const letterCount = document.querySelector("#letter-count");
     const letterPages = [
-      "Có những ngày bình thường bỗng vui hơn chỉ vì được gặp cậu 🌷",
-      "Mình quý cách cậu cười, cách cậu lắng nghe và làm mọi người thấy dễ chịu 💛",
-      "Cảm ơn cậu đã đọc đến đây. Dù câu trả lời là gì, mình vẫn trân trọng cậu 💌"
+      "Có những ngày bình thường bỗng vui hơn, chỉ vì được gặp cậu đó 🌷",
+      "Ni quý cách cậu cười, cách cậu lắng nghe, làm ai ở bên cũng thấy dễ chịu 💛",
+      "Cảm ơn cậu đã đọc tới đây nghe. Cậu trả lời răng, ni cũng vẫn quý cậu 💌"
     ];
     let activeLetterPage = 0;
     let musicContext;
@@ -618,11 +618,11 @@
     const decorations = ["💗", "✨", "🌸", "💕", "⭐", "🌷"];
 
     const dailyMessages = [
-      "Gặp cậu là một trong những điều dễ thương nhất ngày hôm nay 💌",
-      "Chúc cậu một ngày dịu dàng như nụ cười của cậu 🌷",
-      "Có cậu, những điều nhỏ xíu cũng thành đáng nhớ ✨",
-      "Mong hôm nay cậu nhận được thật nhiều niềm vui 💖",
-      "Một lời nhắn nhỏ gửi đến người đặc biệt nhất 🌼"
+      "Được gặp cậu là chuyện dễ thương nhất ngày hôm ni đó 💌",
+      "Chúc cậu ngày ni dịu dàng như nụ cười của cậu nghe 🌷",
+      "Có cậu bên cạnh, chuyện nhỏ xíu cũng thành đáng nhớ ✨",
+      "Mong ngày ni cậu gặp thiệt nhiều chuyện vui 💖",
+      "Gửi cậu một lời nhắn nhỏ, người đặc biệt nhất của ni 🌼"
     ];
     document.querySelector("#daily-message").textContent =
       dailyMessages[Math.floor(Math.random() * dailyMessages.length)];
@@ -760,7 +760,7 @@
     });
 
     yesButton.addEventListener("click", () => {
-      reply.textContent = "Trời ơi, cậu làm tim ni nở hoa mất rồi! Bữa mô mình đi chơi nghe? 🌸";
+      reply.textContent = "Trời đất ơi, cậu làm tim ni nở hoa mất rồi! Bữa mô hai đứa mình đi chơi nghe? 🌸";
       for (let index = 0; index < 24; index += 1) {
         const heart = document.createElement("span");
         const angle = (Math.PI * 2 * index) / 24;
@@ -799,15 +799,15 @@
       const isExpanded = laterButton.getAttribute("aria-expanded") === "true";
       laterButton.setAttribute("aria-expanded", String(!isExpanded));
       replyOptions.hidden = isExpanded;
-      reply.textContent = isExpanded ? "" : "Ừ, cậu cứ thong thả nghĩ nghe 🌷";
+      reply.textContent = isExpanded ? "" : "Ừ, cậu cứ từ từ nghĩ nghe, không cần vội mô 🌷";
     });
 
     replyOptions.querySelectorAll("[data-reply]").forEach((button) => {
       button.addEventListener("click", () => {
         const responses = {
-          mai: "Được nè, mai mình lại nói chuyện nhé 🌤️",
-          "cuoi-tuan": "Vậy cuối tuần mình chờ tin vui của cậu nha 🌷",
-          "san-sang": "Cứ từ từ, khi nào sẵn sàng thì nói mình nghe 💛"
+          mai: "Ừ, rứa mai hai đứa mình nói chuyện tiếp nghe 🌤️",
+          "cuoi-tuan": "Vậy cuối tuần ni chờ tin cậu nghe 🌷",
+          "san-sang": "Cứ từ từ thôi, khi mô sẵn sàng thì nói ni nghe 💛"
         };
         reply.textContent = responses[button.dataset.reply];
         replyOptions.hidden = true;
@@ -818,7 +818,7 @@
     letterButton.addEventListener("click", () => {
       const isExpanded = letterButton.getAttribute("aria-expanded") === "true";
       letterButton.setAttribute("aria-expanded", String(!isExpanded));
-      letterButton.textContent = isExpanded ? "Mở thư bí mật 💌" : "Đóng thư 💌";
+      letterButton.textContent = isExpanded ? "Mở thư bí mật 💌" : "Gấp thư lại 💌";
       secretLetter.hidden = isExpanded;
       if (!isExpanded) showLetterPage();
     });
