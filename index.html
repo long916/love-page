@@ -216,6 +216,56 @@
       line-height: 1.5;
     }
 
+    .record-button {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      padding: 4px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff9fca, #ee4b91);
+      box-shadow: 0 8px 18px rgba(206, 57, 123, .25);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .record-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 22px rgba(206, 57, 123, .32);
+    }
+
+    .record-button:focus-visible {
+      outline: 3px solid #73254f;
+      outline-offset: 4px;
+    }
+
+    .vinyl-disc {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #14121b 0 3px, #282530 4px 5px, #100f17 6px 7px);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35);
+    }
+
+    .vinyl-label {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, #ff9fca, #e83c8d);
+      font-size: .75rem;
+    }
+
+    .record-button[aria-pressed="true"] .vinyl-disc {
+      animation: vinyl-spin 3s linear infinite;
+    }
+
     .small-button,
     .feature-panel button {
       min-height: 40px;
@@ -266,6 +316,11 @@
 
     .feature-panel p { margin: 8px 0; }
     .feature-panel[hidden] { display: none; }
+
+    html.galaxy-open,
+    html.galaxy-open body {
+      overflow: hidden;
+    }
 
     .letter-page { min-height: 76px; }
     .letter-navigation { margin-top: 12px; }
@@ -341,27 +396,305 @@
     #change-password-panel { scroll-margin-top: 24px; }
     #change-password-status { min-height: 1.5em; }
 
-    .gallery-frame {
-      display: grid;
-      min-height: 130px;
-      margin: 12px 0;
+    .galaxy-dialog {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
+      border: 0;
+      color: #f9eaff;
+      background: transparent;
+    }
+
+    .galaxy-dialog[open] { display: block; }
+
+    .galaxy-dialog::backdrop {
+      background: rgba(8, 6, 24, .82);
+      backdrop-filter: blur(12px);
+    }
+
+    .galaxy-scene {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      padding: clamp(28px, 5vh, 64px) clamp(14px, 5vw, 72px);
+      overflow-x: hidden;
+      overflow-y: auto;
       place-items: center;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .7);
+      perspective: 1400px;
+      background:
+        radial-gradient(ellipse at 18% 22%, rgba(200, 101, 255, .24), transparent 34%),
+        radial-gradient(ellipse at 82% 78%, rgba(255, 103, 191, .19), transparent 35%),
+        radial-gradient(1px 1px at 12% 72%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 78% 18%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 54% 46%, #fff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 31% 35%, #ffe6fa 99%, transparent),
+        linear-gradient(145deg, #100c23, #21183d 58%, #30203e);
     }
 
-    .gallery-frame img {
+    .galaxy-dialog.photo-open .galaxy-scene {
+      overflow: hidden;
+    }
+
+    .galaxy-scene::before {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(120vmin, 1200px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(223, 190, 255, .28);
+      border-radius: 50%;
+      box-shadow: 0 0 70px rgba(156, 108, 255, .18), inset 0 0 70px rgba(255, 143, 217, .1);
+      content: "";
+      pointer-events: none;
+      transform: translate(-50%, -50%) rotateX(68deg);
+      animation: galaxy-orbit 36s linear infinite;
+    }
+
+    .galaxy-scene::after {
+      position: absolute;
+      z-index: 1;
+      top: 5%;
+      left: 11%;
+      color: #ffc4e5;
+      content: "✿";
+      font-size: clamp(30px, 5vw, 58px);
+      pointer-events: none;
+      text-shadow: 0 0 26px rgba(255, 164, 222, .8);
+      transform: translateZ(100px);
+      animation: galaxy-flower-float 5s ease-in-out infinite;
+    }
+
+    .galaxy-close {
+      position: fixed;
+      z-index: 3;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      display: grid;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid rgba(255, 225, 248, .35);
+      border-radius: 50%;
+      color: #fff0fb;
+      background: rgba(255, 255, 255, .12);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    .galaxy-close:hover { background: rgba(255, 255, 255, .24); }
+
+    .galaxy-album {
+      position: relative;
+      width: min(1120px, 100%);
+      margin: auto;
+      padding: clamp(20px, 4vw, 42px);
+      overflow: hidden;
+      border: 1px solid rgba(218, 183, 255, .48);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 160, 213, .2), transparent 28%),
+        radial-gradient(circle at 85% 70%, rgba(119, 111, 255, .2), transparent 32%),
+        linear-gradient(145deg, rgba(23, 19, 45, .88), rgba(41, 32, 75, .88) 58%, rgba(53, 37, 74, .88));
+      color: #f9eaff;
+      box-shadow: 0 34px 100px rgba(5, 3, 18, .5), 0 0 60px rgba(182, 127, 255, .18);
+      transform: rotateX(2deg) rotateY(-1deg);
+      transform-style: preserve-3d;
+      animation: galaxy-page-arrive .8s cubic-bezier(.2, .8, .2, 1) both;
+      backdrop-filter: blur(16px);
+    }
+
+    .galaxy-heading {
+      position: relative;
+      text-align: center;
+    }
+
+    .galaxy-heading .flower-mark {
+      color: #ffc4e5;
+      font-size: 1.35rem;
+      letter-spacing: .5em;
+    }
+
+    .galaxy-heading h2 {
+      margin: 4px 0;
+      color: #ffe4f5;
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      letter-spacing: .04em;
+      text-shadow: 0 0 22px rgba(255, 168, 224, .52);
+    }
+
+    .galaxy-heading p {
+      margin: 0 0 16px;
+      color: #e4d7ff;
+    }
+
+    .gallery-frame {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin: 24px 0 12px;
+      transform-style: preserve-3d;
+    }
+
+    .gallery-photo {
       display: block;
-      max-width: 100%;
-      max-height: 320px;
-      object-fit: contain;
+      align-self: start;
+      width: 100%;
+      padding: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 206, 255, .32);
+      border-radius: 18px;
+      color: #fff0fb;
+      background: rgba(255, 255, 255, .09);
+      text-align: left;
+      box-shadow: 0 14px 28px rgba(3, 2, 15, .3);
+      transform: translateZ(12px) rotateX(2deg);
+      transition: transform .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
     }
 
-    .gallery-frame figure { margin: 0; padding: 10px; }
-    .gallery-frame figcaption { margin-top: 8px; font-size: .9rem; }
+    .gallery-photo:hover {
+      transform: translateY(-7px) translateZ(34px) rotateX(-2deg) rotateY(2deg);
+      border-color: #ffc4e5;
+      background: rgba(255, 255, 255, .15);
+      box-shadow: 0 24px 40px rgba(3, 2, 15, .42), 0 0 25px rgba(255, 151, 213, .2);
+    }
+
+    .gallery-photo[aria-pressed="true"] {
+      border-color: #ffc4e5;
+      box-shadow: 0 0 0 2px rgba(255, 196, 229, .28), 0 0 22px rgba(255, 151, 213, .24), 0 18px 34px rgba(3, 2, 15, .35);
+    }
+
+    .gallery-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+      object-fit: contain;
+      transform: translateZ(8px);
+    }
+
+    .photo-lightbox {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      padding: 24px;
+      place-items: center;
+      background: rgba(7, 5, 20, .92);
+      backdrop-filter: blur(14px);
+    }
+
+    .photo-lightbox[hidden] { display: none; }
+
+    .photo-lightbox figure {
+      display: grid;
+      width: min(94vw, 1400px);
+      height: min(90dvh, 1000px);
+      margin: 0;
+      grid-template-rows: minmax(0, 1fr) auto;
+      justify-items: center;
+      gap: 12px;
+    }
+
+    .photo-lightbox img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55), 0 0 35px rgba(255, 151, 213, .18);
+    }
+
+    .photo-lightbox figcaption {
+      max-width: 100%;
+      color: #fff0fb;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .photo-lightbox-close {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+    }
+
+    .gallery-photo span {
+      display: block;
+      margin: 8px 3px 2px;
+      overflow: hidden;
+      font-size: .88rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gallery-navigation {
+      position: relative;
+      color: #e4d7ff;
+      font-size: .9rem;
+      text-align: center;
+    }
 
     .gallery-navigation:empty { display: none; }
+
+    .galaxy-album .admin-controls {
+      position: relative;
+      border-color: rgba(233, 206, 255, .24);
+    }
+
+    .galaxy-album .admin-controls input {
+      color: #38283a;
+      background: #fff7fc;
+    }
+
+    .galaxy-album .feature-actions button {
+      color: #44254b;
+      background: #ffe4f5;
+    }
+
+    @keyframes galaxy-orbit {
+      from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg); }
+      to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+    }
+
+    @keyframes galaxy-page-arrive {
+      from { opacity: 0; transform: rotateX(12deg) rotateY(-5deg) translateY(28px) scale(.96); }
+      to { opacity: 1; transform: rotateX(2deg) rotateY(-1deg) translateY(0) scale(1); }
+    }
+
+    @keyframes galaxy-flower-float {
+      0%, 100% { transform: translate3d(0, 0, 100px) rotate(-8deg); }
+      50% { transform: translate3d(0, -12px, 100px) rotate(8deg); }
+    }
+
+    @media (max-width: 420px) {
+      .galaxy-scene { place-items: start center; padding: 76px 12px 20px; }
+      .galaxy-album { padding: 18px 12px; border-radius: 22px; transform: none; }
+      .gallery-frame { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .gallery-photo { padding: 6px; border-radius: 13px; }
+      .gallery-photo img { border-radius: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .galaxy-scene::before,
+      .galaxy-scene::after,
+      .galaxy-album { animation: none; }
+      .gallery-photo { transition: none; }
+    }
 
     .signature {
       position: relative;
@@ -451,6 +784,10 @@
       32% { transform: rotate(-7deg) scale(1); }
     }
 
+    @keyframes vinyl-spin {
+      to { transform: rotate(360deg); }
+    }
+
     @keyframes float-up {
       0% { transform: translateY(105vh) rotate(0deg); }
       100% { transform: translateY(-12vh) rotate(28deg); }
@@ -493,11 +830,14 @@
     <article class="confession-card" aria-labelledby="headline">
       <p class="eyebrow">Có điều anh muốn nói với em</p>
       <div class="toolbar">
-        <button class="small-button" id="music-button" type="button" aria-pressed="false">♫ Đang thử bật nhạc...</button>
+        <button class="record-button" id="music-button" type="button" aria-label="Phát We Don't Talk Anymore" aria-controls="music-audio" aria-pressed="false">
+          <span class="vinyl-disc" aria-hidden="true"><span class="vinyl-label">♫</span></span>
+        </button>
         <button class="small-button" id="theme-button" type="button" aria-pressed="false">🌙 Giao diện tối</button>
         <button class="small-button" id="admin-toggle" type="button" aria-expanded="false" aria-controls="admin-panel">🔐 Admin</button>
       </div>
-      <p class="music-status" id="music-status" aria-live="polite"></p>
+      <p class="music-status" id="music-status" aria-live="polite">Chạm vào đĩa để nghe We Don't Talk Anymore 🎵</p>
+      <audio id="music-audio" src="assets/we-dont-talk-anymore.mp3" preload="none" aria-label="We Don't Talk Anymore - Charlie Puth ft. Selena Gomez"></audio>
       <section class="feature-panel admin-panel" id="admin-panel" aria-label="Đăng nhập admin" hidden>
         <form class="admin-login-form" id="admin-login-form">
           <label for="admin-email">Tên đăng nhập</label>
@@ -547,23 +887,41 @@
           <button id="letter-next" type="button">Trang sau →</button>
         </div>
       </section>
-      <details class="feature-panel">
-        <summary>Album ảnh kỷ niệm 📷</summary>
-        <p id="album-status" aria-live="polite">Đang tải album...</p>
-        <div class="gallery-frame" id="gallery-frame"><p>Ảnh của hai đứa sẽ hiện ở đây ✨</p></div>
-        <div class="gallery-navigation" id="gallery-navigation"></div>
-        <div class="admin-controls" id="album-admin-controls" hidden>
-          <label for="photo-input">Thêm ảnh:</label>
-          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Chọn ảnh kỷ niệm">
-          <label for="photo-caption">Chú thích ảnh:</label>
-          <input id="photo-caption" type="text" maxlength="100" placeholder="Một khoảnh khắc đáng nhớ ✨">
-          <div class="feature-actions">
-            <button id="upload-photo" type="button">Tải ảnh lên</button>
-            <button id="save-caption" type="button" disabled>Lưu chú thích</button>
-            <button id="delete-photo" type="button" disabled>Xóa ảnh đang xem</button>
-          </div>
-        </div>
+      <details class="feature-panel" id="album-launcher">
+        <summary id="album-trigger">Album ảnh kỷ niệm 📷</summary>
       </details>
+      <dialog class="galaxy-dialog" id="galaxy-dialog" aria-labelledby="galaxy-album-title">
+        <div class="galaxy-scene">
+          <button class="galaxy-close" id="galaxy-close" type="button" aria-label="Đóng album ảnh">×</button>
+          <section class="galaxy-album" aria-labelledby="galaxy-album-title">
+            <div class="galaxy-heading">
+              <span class="flower-mark" aria-hidden="true">✿ ✦ ✿</span>
+              <h2 id="galaxy-album-title">Galaxy Flower</h2>
+              <p>Những khoảnh khắc đẹp của hai đứa mình ✨</p>
+            </div>
+            <p id="album-status" aria-live="polite">Đang tải album...</p>
+            <div class="gallery-frame" id="gallery-frame"><p>Ảnh của hai đứa sẽ hiện ở đây ✨</p></div>
+            <div class="admin-controls" id="album-admin-controls" hidden>
+              <label for="photo-input">Thêm ảnh:</label>
+              <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Chọn ảnh kỷ niệm">
+              <label for="photo-caption">Chú thích ảnh:</label>
+              <input id="photo-caption" type="text" maxlength="100" placeholder="Một khoảnh khắc đáng nhớ ✨">
+              <div class="feature-actions">
+                <button id="upload-photo" type="button">Tải ảnh lên</button>
+                <button id="save-caption" type="button" disabled>Lưu chú thích</button>
+                <button id="delete-photo" type="button" disabled>Xóa ảnh đang xem</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh kỷ niệm" hidden>
+          <button class="galaxy-close photo-lightbox-close" id="photo-lightbox-close" type="button" aria-label="Đóng ảnh">×</button>
+          <figure>
+            <img id="photo-lightbox-image" alt="">
+            <figcaption id="photo-lightbox-caption"></figcaption>
+          </figure>
+        </div>
+      </dialog>
       <details class="feature-panel">
         <summary>Đếm ngược đến buổi hẹn 📅</summary>
         <p id="countdown" aria-live="polite">Đang tải ngày hẹn...</p>
@@ -609,8 +967,6 @@
       "Cảm ơn em đã đọc tới đây nghe. Em trả lời răng, anh cũng vẫn quý em 💌"
     ];
     let activeLetterPage = 0;
-    let musicContext;
-    let musicTimer;
     let supabaseClient;
     let isSiteAdmin = false;
     let albumItems = [];
@@ -636,108 +992,46 @@
 
     const musicButton = document.querySelector("#music-button");
     const musicStatus = document.querySelector("#music-status");
+    const musicAudio = document.querySelector("#music-audio");
 
-    const stopMusic = () => {
-      window.clearInterval(musicTimer);
-      musicTimer = undefined;
-      if (musicContext) {
-        const contextToClose = musicContext;
-        musicContext = undefined;
-        contextToClose.close();
-      }
-    };
-
-    const startMusic = async () => {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        musicButton.textContent = "♫ Nhạc không hỗ trợ";
-        musicStatus.textContent = "Trình duyệt này chưa hỗ trợ phát nhạc.";
-        return;
-      }
-      try {
-        const context = new AudioContextClass();
-        await context.resume();
-        if (context.state !== "running") {
-          await context.close();
-          musicButton.textContent = "♫ Chạm để bật nhạc";
-          musicStatus.textContent = "Trình duyệt chặn tự phát. Chạm nút để bật nhạc nhé.";
-          return;
-        }
-
-        musicContext = context;
-        const melody = [
-          293.66, 369.99, 440, 587.33, 554.37, 493.88, 440, 369.99,
-          329.63, 392, 493.88, 440, 392, 329.63, 369.99, 293.66
-        ];
-        const harmonies = [
-          220, 293.66, 329.63, 440, 415.3, 369.99, 329.63, 293.66,
-          246.94, 293.66, 369.99, 329.63, 293.66, 246.94, 293.66, 220
-        ];
-        const bassNotes = [146.83, 123.47, 98, 110];
-        const masterVolume = context.createGain();
-        masterVolume.gain.value = .22;
-        masterVolume.connect(context.destination);
-        let noteIndex = 0;
-
-        const playTone = (frequency, startTime, duration, volume) => {
-          const oscillator = context.createOscillator();
-          const envelope = context.createGain();
-          oscillator.type = "sine";
-          oscillator.frequency.value = frequency;
-          envelope.gain.setValueAtTime(.0001, startTime);
-          envelope.gain.exponentialRampToValueAtTime(volume, startTime + .08);
-          envelope.gain.exponentialRampToValueAtTime(.0001, startTime + duration);
-          oscillator.connect(envelope);
-          envelope.connect(masterVolume);
-          oscillator.addEventListener("ended", () => {
-            oscillator.disconnect();
-            envelope.disconnect();
-          }, { once: true });
-          oscillator.start(startTime);
-          oscillator.stop(startTime + duration + .02);
-        };
-
-        const playNextBeat = () => {
-          if (!musicContext) return;
-          const now = context.currentTime;
-          playTone(melody[noteIndex % melody.length], now, 1.05, .16);
-          playTone(harmonies[noteIndex % harmonies.length], now, .92, .045);
-          if (noteIndex % 4 === 0) {
-            playTone(bassNotes[Math.floor(noteIndex / 4) % bassNotes.length], now, 1.8, .075);
-          }
-          noteIndex += 1;
-        };
-
-        playNextBeat();
-        musicTimer = window.setInterval(playNextBeat, 650);
-        musicButton.textContent = "♫ Tắt nhạc";
-        musicButton.setAttribute("aria-pressed", "true");
-        musicStatus.textContent = "Nhạc tình cảm đang phát 🎶";
-      } catch (error) {
-        stopMusic();
-        if (error.name === "NotAllowedError") {
-          musicButton.textContent = "♫ Chạm để bật nhạc";
-          musicStatus.textContent = "Trình duyệt chặn tự phát. Chạm nút để bật nhạc nhé.";
-          return;
-        }
-        musicButton.textContent = "♫ Thử bật nhạc lại";
-        musicStatus.textContent = "Không bật được nhạc. Hãy kiểm tra quyền âm thanh của trình duyệt.";
-        console.error("Không thể khởi tạo nhạc nền:", error);
-      }
+    const setMusicState = (isPlaying, status) => {
+      musicButton.setAttribute("aria-pressed", String(isPlaying));
+      musicButton.setAttribute("aria-label", `${isPlaying ? "Dừng" : "Phát"} We Don't Talk Anymore`);
+      musicStatus.textContent = status;
     };
 
     musicButton.addEventListener("click", async () => {
-      if (musicContext) {
-        stopMusic();
-        musicButton.textContent = "♫ Bật nhạc";
-        musicButton.setAttribute("aria-pressed", "false");
-        musicStatus.textContent = "Nhạc đã tắt.";
+      if (!musicAudio.paused) {
+        musicAudio.pause();
         return;
       }
-      await startMusic();
+
+      if (location.protocol === "file:") {
+        setMusicState(false, "Mở trang qua máy chủ web hoặc HTTPS để phát file nhạc.");
+        return;
+      }
+
+      try {
+        await musicAudio.play();
+      } catch (error) {
+        setMusicState(false, `Không phát được bài nhạc: ${error.message}`);
+        console.error("Không thể phát file nhạc:", error);
+      }
     });
 
-    startMusic();
+    musicAudio.addEventListener("play", () => {
+      setMusicState(true, "Đang phát We Don't Talk Anymore 🎶");
+    });
+
+    musicAudio.addEventListener("pause", () => {
+      setMusicState(false, musicAudio.ended ? "Bài nhạc đã phát xong." : "Đã dừng nhạc.");
+    });
+
+    musicAudio.addEventListener("error", () => {
+      const errorCode = musicAudio.error && musicAudio.error.code;
+      setMusicState(false, `Không tải được file nhạc${errorCode ? ` (mã ${errorCode})` : ""}.`);
+      console.error("Không thể tải file nhạc:", musicAudio.error);
+    });
 
     document.querySelector("#theme-button").addEventListener("click", (event) => {
       const button = event.currentTarget;
@@ -840,9 +1134,13 @@
     const goChangePasswordButton = document.querySelector("#go-change-password");
     const changePasswordPanel = document.querySelector("#change-password-panel");
     const adminStatus = document.querySelector("#admin-status");
+    const albumTrigger = document.querySelector("#album-trigger");
+    const galaxyDialog = document.querySelector("#galaxy-dialog");
+    const photoLightbox = document.querySelector("#photo-lightbox");
+    const photoLightboxImage = document.querySelector("#photo-lightbox-image");
+    const photoLightboxCaption = document.querySelector("#photo-lightbox-caption");
     const albumStatus = document.querySelector("#album-status");
     const albumFrame = document.querySelector("#gallery-frame");
-    const albumNavigation = document.querySelector("#gallery-navigation");
     const albumControls = document.querySelector("#album-admin-controls");
     const photoInput = document.querySelector("#photo-input");
     const photoCaption = document.querySelector("#photo-caption");
@@ -854,6 +1152,59 @@
     const countdown = document.querySelector("#countdown");
     let countdownTimer;
     let eventDate;
+
+    const closePhotoLightbox = () => {
+      photoLightbox.hidden = true;
+      galaxyDialog.classList.remove("photo-open");
+      photoLightboxImage.removeAttribute("src");
+      const selectedPhoto = albumFrame.querySelectorAll(".gallery-photo")[activePhoto];
+      if (selectedPhoto) selectedPhoto.focus();
+    };
+
+    const openPhotoLightbox = (item, index) => {
+      const { data } = supabaseClient.storage.from("memories").getPublicUrl(item.storage_path);
+      photoLightboxImage.src = data.publicUrl;
+      photoLightboxImage.alt = item.caption || `Ảnh kỷ niệm ${index + 1}`;
+      photoLightboxCaption.textContent = item.caption || `Khoảnh khắc ${index + 1} ✨`;
+      galaxyDialog.classList.add("photo-open");
+      photoLightbox.hidden = false;
+      document.querySelector("#photo-lightbox-close").focus();
+    };
+
+    albumTrigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.querySelector("#album-launcher").open = false;
+      if (!galaxyDialog.open) {
+        galaxyDialog.showModal();
+        document.documentElement.classList.add("galaxy-open");
+      }
+    });
+
+    galaxyDialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("galaxy-open");
+    });
+
+    document.querySelector("#galaxy-close").addEventListener("click", () => {
+      galaxyDialog.close();
+    });
+
+    galaxyDialog.addEventListener("click", (event) => {
+      if (event.target === galaxyDialog) galaxyDialog.close();
+    });
+
+    document.querySelector("#photo-lightbox-close").addEventListener("click", closePhotoLightbox);
+
+    photoLightbox.addEventListener("click", (event) => {
+      if (event.target === photoLightbox) closePhotoLightbox();
+    });
+
+    photoLightbox.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        closePhotoLightbox();
+      }
+    });
 
     const setAdminAccess = (enabled) => {
       isSiteAdmin = enabled;
@@ -886,11 +1237,9 @@
 
     const renderAlbum = () => {
       albumFrame.replaceChildren();
-      albumNavigation.replaceChildren();
-      const currentItem = albumItems[activePhoto];
-      if (!currentItem) {
+      if (albumItems.length === 0) {
         const placeholder = document.createElement("p");
-        placeholder.textContent = "Album chưa có ảnh kỷ niệm 📷";
+        placeholder.textContent = "Album chưa có ảnh kỷ niệm. Thêm vài tấm ảnh để bắt đầu nha 📷";
         albumFrame.append(placeholder);
         photoCaption.value = "";
         saveCaptionButton.disabled = true;
@@ -898,41 +1247,37 @@
         return;
       }
 
-      const { data } = supabaseClient.storage.from("memories").getPublicUrl(currentItem.storage_path);
-      const image = document.createElement("img");
-      image.src = data.publicUrl;
-      image.alt = currentItem.caption || `Ảnh kỷ niệm ${activePhoto + 1}`;
-      image.addEventListener("error", () => {
-        albumStatus.textContent = "Không tải được ảnh. Hãy thử tải lại trang.";
-      }, { once: true });
-      const figure = document.createElement("figure");
-      const caption = document.createElement("figcaption");
-      caption.textContent = currentItem.caption || "Một khoảnh khắc đáng nhớ ✨";
-      figure.append(image, caption);
-      albumFrame.append(figure);
+      albumItems.forEach((item, index) => {
+        const { data } = supabaseClient.storage.from("memories").getPublicUrl(item.storage_path);
+        const photo = document.createElement("button");
+        photo.type = "button";
+        photo.className = "gallery-photo";
+        photo.setAttribute("aria-pressed", String(index === activePhoto));
+        photo.setAttribute("aria-label", `Chọn ảnh kỷ niệm ${index + 1}`);
+
+        const image = document.createElement("img");
+        image.src = data.publicUrl;
+        image.alt = item.caption || `Ảnh kỷ niệm ${index + 1}`;
+        image.loading = "lazy";
+        image.addEventListener("error", () => {
+          albumStatus.textContent = "Không tải được ảnh. Hãy thử tải lại trang.";
+        }, { once: true });
+
+        const caption = document.createElement("span");
+        caption.textContent = item.caption || `Khoảnh khắc ${index + 1} ✨`;
+        photo.append(image, caption);
+        photo.addEventListener("click", () => {
+          activePhoto = index;
+          renderAlbum();
+          openPhotoLightbox(item, index);
+        });
+        albumFrame.append(photo);
+      });
+
+      const currentItem = albumItems[activePhoto];
       photoCaption.value = currentItem.caption || "";
       saveCaptionButton.disabled = true;
       deletePhotoButton.disabled = !isSiteAdmin;
-
-      if (albumItems.length > 1) {
-        const previous = document.createElement("button");
-        previous.type = "button";
-        previous.textContent = "Ảnh trước";
-        previous.addEventListener("click", () => {
-          activePhoto = (activePhoto - 1 + albumItems.length) % albumItems.length;
-          renderAlbum();
-        });
-        const counter = document.createElement("span");
-        counter.textContent = `${activePhoto + 1} / ${albumItems.length}`;
-        const next = document.createElement("button");
-        next.type = "button";
-        next.textContent = "Ảnh tiếp";
-        next.addEventListener("click", () => {
-          activePhoto = (activePhoto + 1) % albumItems.length;
-          renderAlbum();
-        });
-        albumNavigation.append(previous, counter, next);
-      }
     };
 
     const loadAlbum = async () => {
