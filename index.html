@@ -681,12 +681,33 @@
       50% { transform: translate3d(0, -12px, 100px) rotate(8deg); }
     }
 
-    @media (max-width: 420px) {
-      .galaxy-scene { place-items: start center; padding: 76px 12px 20px; }
-      .galaxy-album { padding: 18px 12px; border-radius: 22px; transform: none; }
-      .gallery-frame { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .gallery-photo { padding: 6px; border-radius: 13px; }
-      .gallery-photo img { border-radius: 8px; }
+    @media (max-width: 600px) {
+      .galaxy-scene {
+        place-items: start center;
+        padding: max(68px, calc(env(safe-area-inset-top) + 52px)) 12px max(20px, env(safe-area-inset-bottom));
+      }
+
+      .galaxy-album { width: 100%; padding: 22px 14px; border-radius: 22px; transform: none; }
+      .galaxy-heading p { font-size: .96rem; line-height: 1.45; }
+      .gallery-frame { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 18px -10px 0; }
+      .gallery-photo { aspect-ratio: 1; width: 100%; padding: 0; border: 0; border-radius: 5px; background: transparent; box-shadow: none; transform: none; }
+      .gallery-photo:hover { transform: none; }
+      .gallery-photo img { width: 100%; height: 100%; border-radius: 5px; object-fit: cover; transform: none; }
+      .gallery-photo span { display: none; }
+
+      .photo-lightbox {
+        padding: max(58px, calc(env(safe-area-inset-top) + 48px)) 12px max(20px, env(safe-area-inset-bottom));
+      }
+
+      .photo-lightbox figure {
+        width: 100%;
+        height: auto;
+        grid-template-rows: auto auto;
+        gap: 10px;
+      }
+
+      .photo-lightbox img { max-height: 72dvh; border-radius: 10px; }
+      .photo-lightbox-close { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -994,6 +1015,18 @@
     const musicStatus = document.querySelector("#music-status");
     const musicAudio = document.querySelector("#music-audio");
 
+    const startMusicOnFirstInteraction = (event) => {
+      if (event.target.closest("#music-button") || !musicAudio.paused) {
+        return;
+      }
+
+      document.removeEventListener("pointerdown", startMusicOnFirstInteraction, true);
+      musicAudio.play().catch((error) => {
+        setMusicState(false, `Không phát được bài nhạc: ${error.message}`);
+        console.error("Không thể phát file nhạc sau khi tương tác:", error);
+      });
+    };
+
     const setMusicState = (isPlaying, status) => {
       musicButton.setAttribute("aria-pressed", String(isPlaying));
       musicButton.setAttribute("aria-label", `${isPlaying ? "Dừng" : "Phát"} We Don't Talk Anymore`);
@@ -1043,7 +1076,8 @@
         await musicAudio.play();
       } catch (error) {
         if (error.name === "NotAllowedError") {
-          setMusicState(false, "Trình duyệt chặn tự phát; chạm vào đĩa để nghe nhạc.");
+          setMusicState(false, "Trình duyệt chặn tự phát; chạm vào trang để bật nhạc.");
+          document.addEventListener("pointerdown", startMusicOnFirstInteraction, true);
           return;
         }
         setMusicState(false, `Không phát được bài nhạc: ${error.message}`);
