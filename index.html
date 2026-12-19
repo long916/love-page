@@ -837,7 +837,7 @@
         <button class="small-button" id="admin-toggle" type="button" aria-expanded="false" aria-controls="admin-panel">🔐 Admin</button>
       </div>
       <p class="music-status" id="music-status" aria-live="polite">Chạm vào đĩa để nghe We Don't Talk Anymore 🎵</p>
-      <audio id="music-audio" src="assets/we-dont-talk-anymore.mp3" preload="none" aria-label="We Don't Talk Anymore - Charlie Puth ft. Selena Gomez"></audio>
+      <audio id="music-audio" src="assets/we-dont-talk-anymore.mp3" preload="auto" loop aria-label="We Don't Talk Anymore - Charlie Puth ft. Selena Gomez"></audio>
       <section class="feature-panel admin-panel" id="admin-panel" aria-label="Đăng nhập admin" hidden>
         <form class="admin-login-form" id="admin-login-form">
           <label for="admin-email">Tên đăng nhập</label>
@@ -1032,6 +1032,26 @@
       setMusicState(false, `Không tải được file nhạc${errorCode ? ` (mã ${errorCode})` : ""}.`);
       console.error("Không thể tải file nhạc:", musicAudio.error);
     });
+
+    const startMusicAutomatically = async () => {
+      if (location.protocol === "file:") {
+        setMusicState(false, "Tự phát nhạc cần mở trang qua máy chủ web hoặc HTTPS.");
+        return;
+      }
+
+      try {
+        await musicAudio.play();
+      } catch (error) {
+        if (error.name === "NotAllowedError") {
+          setMusicState(false, "Trình duyệt chặn tự phát; chạm vào đĩa để nghe nhạc.");
+          return;
+        }
+        setMusicState(false, `Không phát được bài nhạc: ${error.message}`);
+        console.error("Không thể tự phát file nhạc:", error);
+      }
+    };
+
+    startMusicAutomatically();
 
     document.querySelector("#theme-button").addEventListener("click", (event) => {
       const button = event.currentTarget;
