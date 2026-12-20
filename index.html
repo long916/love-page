@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ff4f87">
   <title>Có điều anh muốn nói 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      font-family: "Quicksand", "Segoe UI", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -841,9 +844,471 @@
         transition-duration: .01ms !important;
       }
     }
+
+    body {
+      color: #5a2b3c;
+      background: linear-gradient(180deg, #fff1f5 0%, #ffd0e0 100%);
+    }
+
+    .glow { display: none; }
+
+    #love-tree {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      z-index: 1;
+      justify-items: start;
+      padding-left: clamp(20px, 6vw, 100px);
+    }
+
+    .confession-card {
+      width: min(100%, 620px);
+      border-color: rgba(255, 255, 255, .82);
+      background: rgba(255, 250, 252, .6);
+      box-shadow: 0 24px 80px rgba(139, 52, 97, .16), inset 0 1px 0 #fff;
+    }
+
+    .eyebrow { font-size: 1.1rem; letter-spacing: .04em; text-transform: none; }
+    h1 { color: #8f365b; }
+
+    .intro-screen {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 18px;
+      border: 0;
+      color: #5a2b3c;
+      background: linear-gradient(180deg, rgba(255, 241, 245, .97), rgba(255, 208, 224, .97));
+      cursor: pointer;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    .intro-screen[hidden] { display: none; }
+    .intro-screen.is-leaving { visibility: hidden; opacity: 0; }
+
+    .intro-heart {
+      font-size: clamp(76px, 20vw, 132px);
+      line-height: 1;
+      filter: drop-shadow(0 14px 24px rgba(218, 59, 104, .3));
+      animation: intro-heartbeat 1.15s ease-in-out infinite;
+    }
+
+    .intro-caption {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(1.7rem, 6vw, 2.7rem);
+      font-weight: 700;
+    }
+
+    .intro-hint { margin: 0; color: #9c5b70; font-size: .95rem; }
+
+    .floating-messages {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-message {
+      position: absolute;
+      max-width: min(78vw, 440px);
+      color: #a63e66;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(1.2rem, 3.2vw, 2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, .85);
+      animation: floating-message 5s ease-in-out forwards;
+    }
+
+    @media (min-width: 701px) {
+      .floating-message { max-width: min(32vw, 440px); }
+    }
+
+    .love-counter {
+      position: fixed;
+      z-index: 4;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: max(18px, env(safe-area-inset-left));
+      width: min(230px, calc(100vw - 36px));
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 16px;
+      color: #5a2b3c;
+      background: rgba(255, 249, 251, .72);
+      box-shadow: 0 12px 36px rgba(125, 48, 77, .16);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .8s ease, transform .8s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .love-counter.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .love-counter-title {
+      margin: 6px 0 3px;
+      color: #8c3d5a;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .love-counter-time {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 7px;
+      margin: 0;
+      font-size: .66rem;
+    }
+
+    .love-counter-time span { white-space: nowrap; }
+    .love-counter-time strong { color: #c83c68; font-size: .88rem; }
+
+    .letter-trigger {
+      min-height: 34px;
+      padding: 5px 14px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #ff4d6d;
+      box-shadow: 0 7px 18px rgba(255, 77, 109, .28);
+      cursor: pointer;
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 700;
+      animation: letter-pulse 1.8s ease-in-out infinite;
+    }
+
+    .letter-trigger:focus-visible,
+    .letter-close:focus-visible { outline: 3px solid #73254f; outline-offset: 3px; }
+
+    .letter-modal {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      padding: 20px;
+      place-items: center;
+      background: rgba(0, 0, 0, .45);
+    }
+
+    .letter-modal[hidden] { display: none; }
+
+    .letter-modal-card {
+      position: relative;
+      width: min(100%, 560px);
+      max-height: min(80dvh, 620px);
+      overflow: auto;
+      padding: clamp(24px, 6vw, 42px);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 20px;
+      color: #5a2b3c;
+      background: #fff1f5;
+      box-shadow: 0 24px 70px rgba(35, 10, 21, .3);
+    }
+
+    .letter-modal-card::before {
+      display: block;
+      margin-bottom: 12px;
+      color: #ff4d6d;
+      content: "💌";
+      font-size: 2.2rem;
+      text-align: center;
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      color: #8f365b;
+      background: rgba(255, 255, 255, .7);
+      cursor: pointer;
+      font-size: 1.6rem;
+    }
+
+    .letter-modal-card .feature-panel {
+      margin: 0;
+      border-color: rgba(216, 92, 136, .22);
+      background: rgba(255, 255, 255, .56);
+    }
+
+    @keyframes intro-heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+
+    @keyframes floating-message {
+      0% { opacity: 0; transform: translateY(14px); }
+      14%, 72% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-24px); }
+    }
+
+    @keyframes letter-pulse {
+      0%, 100% { box-shadow: 0 7px 18px rgba(255, 77, 109, .24); }
+      50% { box-shadow: 0 8px 25px rgba(255, 77, 109, .48); }
+    }
+
+    @media (max-width: 700px) {
+      .page { justify-items: center; padding: 26px 14px 210px; }
+      .confession-card {
+        padding: 30px 20px;
+        background: rgba(255, 250, 252, .42);
+        backdrop-filter: blur(8px);
+      }
+      .love-counter { bottom: max(12px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); }
+      .floating-message { max-width: 70vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-heart,
+      .letter-trigger { animation: none; }
+    }
+
+    .page,
+    .confession-card {
+      display: contents;
+      min-height: 0;
+      padding: 0;
+      isolation: auto;
+    }
+
+    .confession-card::before,
+    .confession-card::after,
+    .eyebrow,
+    .heart-stamp,
+    .confession-card h1,
+    .intro,
+    .daily-message,
+    .note,
+    .signature {
+      display: none;
+    }
+
+    .toolbar {
+      position: fixed;
+      z-index: 8;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      display: flex;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      margin: 0;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, .72);
+      border-radius: 999px;
+      background: rgba(255, 249, 251, .72);
+      box-shadow: 0 8px 26px rgba(125, 48, 77, .14);
+      transform: translateX(-50%);
+      backdrop-filter: blur(12px);
+    }
+
+    .toolbar .record-button { width: 48px; height: 48px; }
+    .toolbar .small-button { min-height: 40px; padding: 7px 12px; }
+
+    .music-status {
+      position: fixed;
+      z-index: 7;
+      top: max(84px, calc(env(safe-area-inset-top) + 72px));
+      left: 50%;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      margin: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 249, 251, .68);
+      text-align: center;
+      transform: translateX(-50%);
+      backdrop-filter: blur(8px);
+    }
+
+    .buttons {
+      position: fixed;
+      z-index: 5;
+      top: 50%;
+      right: max(16px, env(safe-area-inset-right));
+      display: grid;
+      width: min(230px, calc(50vw - 24px));
+      gap: 9px;
+      transform: translateY(-50%);
+    }
+
+    .button {
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 8px 22px rgba(125, 48, 77, .16);
+      font-size: .88rem;
+    }
+
+    #reply-options {
+      position: fixed;
+      z-index: 6;
+      top: 50%;
+      right: max(16px, env(safe-area-inset-right));
+      width: min(300px, calc(100vw - 32px));
+      margin: 0;
+      transform: translateY(-50%);
+    }
+
+    .toolbar > details {
+      position: relative;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .toolbar > details > summary {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid rgba(211, 75, 121, .18);
+      border-radius: 50%;
+      color: #914b6c;
+      background: rgba(255, 255, 255, .88);
+      cursor: pointer;
+      font-size: 1.1rem;
+      list-style: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .toolbar > details > summary::-webkit-details-marker { display: none; }
+    .toolbar > details > summary::marker { content: ""; }
+    .toolbar > details > summary:hover { background: #fff0f5; transform: translateY(-1px); }
+    .toolbar > details > summary:focus-visible { outline: 3px solid #73254f; outline-offset: 3px; }
+
+    #date-launcher[open] > p,
+    #date-launcher[open] > .admin-controls:not([hidden]) {
+      position: absolute;
+      z-index: 10;
+      right: 0;
+      width: min(300px, calc(100vw - 24px));
+      margin: 0;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 16px;
+      background: rgba(255, 249, 251, .97);
+      box-shadow: 0 12px 30px rgba(92, 33, 59, .2);
+      text-align: left;
+      backdrop-filter: blur(12px);
+    }
+
+    #date-launcher[open] > p { top: calc(100% + 10px); }
+    #date-launcher[open] > .admin-controls:not([hidden]) { top: calc(100% + 62px); }
+    #date-launcher #countdown { margin-bottom: 0; }
+
+    #admin-panel {
+      position: fixed;
+      z-index: 9;
+      top: max(72px, calc(env(safe-area-inset-top) + 60px));
+      right: max(16px, env(safe-area-inset-right));
+      width: min(360px, calc(100vw - 32px));
+      max-height: calc(100dvh - 100px);
+      overflow: auto;
+      margin: 0;
+      background: rgba(255, 249, 251, .96);
+      box-shadow: 0 12px 32px rgba(92, 33, 59, .2);
+    }
+
+    #change-password-panel {
+      position: fixed;
+      z-index: 10;
+      right: 16px;
+      bottom: 16px;
+      width: min(440px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      overflow: auto;
+      margin: 0;
+      background: rgba(255, 249, 251, .97);
+    }
+
+    .reply {
+      position: fixed;
+      z-index: 5;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: min(300px, calc(100vw - 32px));
+      margin: 0;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 16px;
+      background: rgba(255, 249, 251, .84);
+      box-shadow: 0 8px 24px rgba(125, 48, 77, .14);
+    }
+
+    .reply:empty { display: none; }
+    .buttons { display: none; }
+
+    @media (max-width: 700px) {
+      .buttons {
+        top: max(220px, calc(env(safe-area-inset-top) + 210px));
+        right: 12px;
+        bottom: auto;
+        width: min(190px, calc(50vw - 20px));
+        transform: none;
+      }
+
+      .buttons .button { min-height: 40px; padding: 8px 10px; font-size: .78rem; }
+      #reply-options { top: auto; right: 12px; bottom: 245px; transform: none; }
+      .toolbar {
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 5px;
+      }
+
+      .toolbar .record-button { width: 38px; height: 38px; }
+      .toolbar .small-button { min-height: 34px; padding: 4px 6px; font-size: .68rem; white-space: nowrap; }
+      .toolbar > details > summary { width: 34px; height: 34px; }
+      .floating-message { max-width: 42vw; font-size: 1rem; line-height: 1.1; }
+
+      #admin-panel { top: max(70px, calc(env(safe-area-inset-top) + 58px)); right: 12px; }
+      .reply {
+        top: 50%;
+        right: 12px;
+        bottom: auto;
+        width: min(270px, calc(100vw - 24px));
+        transform: translateY(-50%);
+      }
+    }
   </style>
 </head>
 <body>
+  <canvas id="love-tree" aria-hidden="true"></canvas>
+  <div class="floating-messages" id="floating-messages" aria-hidden="true"></div>
+  <button class="intro-screen" id="intro-screen" type="button" aria-label="Chạm vào đây nhé, em yêu">
+    <span class="intro-heart" aria-hidden="true">❤️</span>
+    <span class="intro-caption">Chạm vào đây nhé, em yêu</span>
+    <span class="intro-hint">Chạm nhẹ để mở câu chuyện của chúng mình ✨</span>
+  </button>
+  <aside class="love-counter" id="love-counter" aria-label="Thời gian bên nhau">
+    <button class="letter-trigger" id="letter-button" type="button" aria-expanded="false" aria-controls="secret-letter">Thư 💌</button>
+    <p class="love-counter-title">Thời gian bên nhau…</p>
+    <p class="love-counter-time" aria-live="off">
+      <span><strong id="love-days">0</strong> ngày</span>
+      <span><strong id="love-hours">00</strong> giờ</span>
+      <span><strong id="love-minutes">00</strong> phút</span>
+      <span><strong id="love-seconds">00</strong> giây</span>
+    </p>
+  </aside>
   <main class="page">
     <span class="glow glow-one" aria-hidden="true"></span>
     <span class="glow glow-two" aria-hidden="true"></span>
@@ -856,9 +1321,21 @@
         </button>
         <button class="small-button" id="theme-button" type="button" aria-pressed="false">🌙 Giao diện tối</button>
         <button class="small-button" id="admin-toggle" type="button" aria-expanded="false" aria-controls="admin-panel">🔐 Admin</button>
+        <details class="feature-panel" id="album-launcher">
+          <summary id="album-trigger" aria-label="Mở album ảnh kỷ niệm" title="Album ảnh kỷ niệm">📷</summary>
+        </details>
+        <details class="feature-panel" id="date-launcher">
+          <summary aria-label="Đếm ngược đến buổi hẹn" title="Đếm ngược đến buổi hẹn">📅</summary>
+          <p id="countdown" aria-live="polite">Đang tải ngày hẹn...</p>
+          <div class="admin-controls" id="date-admin-controls" hidden>
+            <label for="date-input">Đặt ngày hẹn:</label>
+            <input id="date-input" type="date">
+            <button id="date-button" type="button">Lưu ngày hẹn</button>
+          </div>
+        </details>
       </div>
       <p class="music-status" id="music-status" aria-live="polite">Chạm vào đĩa để nghe We Don't Talk Anymore 🎵</p>
-      <audio id="music-audio" src="assets/we-dont-talk-anymore.mp3" preload="auto" loop aria-label="We Don't Talk Anymore - Charlie Puth ft. Selena Gomez"></audio>
+      <audio id="music-audio" src="assets/we-dont-talk-anymore.mp3" preload="none" loop aria-label="We Don't Talk Anymore - Charlie Puth ft. Selena Gomez"></audio>
       <section class="feature-panel admin-panel" id="admin-panel" aria-label="Đăng nhập admin" hidden>
         <form class="admin-login-form" id="admin-login-form">
           <label for="admin-email">Tên đăng nhập</label>
@@ -890,7 +1367,6 @@
       <div class="buttons">
         <button class="button button-yes" id="yes-button" type="button">Em cũng thương anh 💖</button>
         <button class="button button-later" id="later-button" type="button" aria-expanded="false" aria-controls="reply-options">Cho em nghĩ chút nghe 🌼</button>
-        <button class="button button-later" id="letter-button" type="button" aria-expanded="false" aria-controls="secret-letter">Mở thư bí mật 💌</button>
       </div>
       <div class="feature-panel" id="reply-options" hidden>
         <p>Không sao mô, em cứ chọn lúc mô thấy thoải mái nghe:</p>
@@ -900,17 +1376,6 @@
           <button type="button" data-reply="san-sang">Khi em sẵn sàng 💛</button>
         </div>
       </div>
-      <section class="feature-panel" id="secret-letter" aria-label="Thư bí mật" hidden>
-        <p class="letter-page" id="letter-page" aria-live="polite"></p>
-        <div class="letter-navigation">
-          <button id="letter-previous" type="button">← Trang trước</button>
-          <span class="letter-count" id="letter-count" aria-live="polite"></span>
-          <button id="letter-next" type="button">Trang sau →</button>
-        </div>
-      </section>
-      <details class="feature-panel" id="album-launcher">
-        <summary id="album-trigger">Album ảnh kỷ niệm 📷</summary>
-      </details>
       <dialog class="galaxy-dialog" id="galaxy-dialog" aria-labelledby="galaxy-album-title">
         <div class="galaxy-scene">
           <button class="galaxy-close" id="galaxy-close" type="button" aria-label="Đóng album ảnh">×</button>
@@ -943,15 +1408,6 @@
           </figure>
         </div>
       </dialog>
-      <details class="feature-panel">
-        <summary>Đếm ngược đến buổi hẹn 📅</summary>
-        <p id="countdown" aria-live="polite">Đang tải ngày hẹn...</p>
-        <div class="admin-controls" id="date-admin-controls" hidden>
-          <label for="date-input">Đặt ngày hẹn:</label>
-          <input id="date-input" type="date">
-          <button id="date-button" type="button">Lưu ngày hẹn</button>
-        </div>
-      </details>
       <p class="reply" id="reply" aria-live="polite"></p>
       <p class="signature">Em trả lời răng, anh cũng quý em nhiều lắm nghe ✨</p>
       <section class="feature-panel admin-panel" id="change-password-panel" aria-labelledby="change-password-heading" hidden>
@@ -969,8 +1425,24 @@
     </article>
   </main>
 
+  <div class="letter-modal" id="letter-modal" hidden>
+    <section class="letter-modal-card" role="dialog" aria-modal="true" aria-label="Bức thư gửi em">
+      <button class="letter-close" id="letter-close" type="button" aria-label="Đóng thư">×</button>
+      <section class="feature-panel" id="secret-letter" aria-label="Thư bí mật">
+        <p class="letter-page" id="letter-page" aria-live="polite"></p>
+        <div class="letter-navigation">
+          <button id="letter-previous" type="button">← Trang trước</button>
+          <span class="letter-count" id="letter-count" aria-live="polite"></span>
+          <button id="letter-next" type="button">Trang sau →</button>
+        </div>
+      </section>
+    </section>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const START = new Date("2026-09-22T00:00:00");
+
     // Use the public anon key here, never the service_role key.
     const SUPABASE_URL = "https://mbibbrtfkugsvkhupfxb.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_AMZoADouRqfL4MaJH8Y86A_IYV-TEbW";
@@ -979,7 +1451,8 @@
     const laterButton = document.querySelector("#later-button");
     const replyOptions = document.querySelector("#reply-options");
     const letterButton = document.querySelector("#letter-button");
-    const secretLetter = document.querySelector("#secret-letter");
+    const letterModal = document.querySelector("#letter-modal");
+    const letterClose = document.querySelector("#letter-close");
     const letterPage = document.querySelector("#letter-page");
     const letterCount = document.querySelector("#letter-count");
     const letterPages = [
@@ -1040,7 +1513,7 @@
       }
 
       if (location.protocol === "file:") {
-        setMusicState(false, "Mở trang qua máy chủ web hoặc HTTPS để phát file nhạc.");
+        setMusicState(false, "Mở trang qua HTTPS để phát nhạc.");
         return;
       }
 
@@ -1061,6 +1534,10 @@
     });
 
     musicAudio.addEventListener("error", () => {
+      if (location.protocol === "file:") {
+        setMusicState(false, "Mở trang qua HTTPS để phát nhạc.");
+        return;
+      }
       const errorCode = musicAudio.error && musicAudio.error.code;
       setMusicState(false, `Không tải được file nhạc${errorCode ? ` (mã ${errorCode})` : ""}.`);
       console.error("Không thể tải file nhạc:", musicAudio.error);
@@ -1068,7 +1545,7 @@
 
     const startMusicAutomatically = async () => {
       if (location.protocol === "file:") {
-        setMusicState(false, "Tự phát nhạc cần mở trang qua máy chủ web hoặc HTTPS.");
+        setMusicState(false, "Mở trang qua HTTPS để phát nhạc.");
         return;
       }
 
@@ -1087,6 +1564,360 @@
 
     startMusicAutomatically();
 
+    const introScreen = document.querySelector("#intro-screen");
+    const loveTree = document.querySelector("#love-tree");
+    const treeContext = loveTree.getContext("2d");
+    const floatingMessages = document.querySelector("#floating-messages");
+    const loveCounter = document.querySelector("#love-counter");
+    const lovePhrases = [
+      "Em là nơi anh muốn về 💗",
+      "Có em, ngày thường cũng hóa dịu dàng 🌷",
+      "Anh thương em nhiều hơn hôm qua 💕",
+      "Mong mình cùng viết thêm thật nhiều kỷ niệm ✨",
+      "Nụ cười của em là điều anh quý nhất 🌸",
+      "Cảm ơn em đã đến bên đời anh 💌",
+      "LONG 💗 DIỆP"
+    ];
+    const treeColors = ["#ff4d8d", "#ff4d8d", "#ff7aa8", "#ffa3bf", "#e8336d", "#ff8a3d", "#ffc83d"];
+    const treeSprites = treeColors.map((color) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = 32;
+      sprite.height = 32;
+      const spriteContext = sprite.getContext("2d");
+      spriteContext.fillStyle = color;
+      spriteContext.beginPath();
+      spriteContext.moveTo(16, 29);
+      spriteContext.bezierCurveTo(-10, 12, 5, -4, 16, 8);
+      spriteContext.bezierCurveTo(27, -4, 42, 12, 16, 29);
+      spriteContext.fill();
+      spriteContext.beginPath();
+      spriteContext.fillStyle = "rgba(255,255,255,.3)";
+      spriteContext.ellipse(10, 10, 4, 2.6, -.7, 0, Math.PI * 2);
+      spriteContext.fill();
+      return sprite;
+    });
+    const treeOffscreen = document.createElement("canvas");
+    const treeOffscreenContext = treeOffscreen.getContext("2d");
+    let treePoints = [];
+    let fallingPetals = [];
+    let treeWidth = 0;
+    let treeHeight = 0;
+    let treeScale = 1;
+    let treeCenterX = 0;
+    let treeCenterY = 0;
+    let treeRadius = 0;
+    let treeBase = 0;
+    let treeStartTime = 0;
+    let experienceStarted = false;
+    let mobileMessageIndex = Math.floor(Math.random() * 3);
+    let wideMessageIndex = Math.floor(Math.random() * 3);
+
+    const resizeLoveTree = () => {
+      treeWidth = window.innerWidth;
+      treeHeight = window.innerHeight;
+      treeScale = Math.min(window.devicePixelRatio || 1, 2);
+      const wide = treeWidth > 700;
+      treeCenterX = wide ? treeWidth * .68 : treeWidth * .5;
+      treeBase = treeHeight;
+      treeRadius = Math.min(treeHeight * .32, treeWidth * (wide ? .26 : .36));
+      treeCenterY = treeBase - treeRadius * 1.05 - treeHeight * .14;
+
+      loveTree.width = Math.round(treeWidth * treeScale);
+      loveTree.height = Math.round(treeHeight * treeScale);
+      treeOffscreen.width = loveTree.width;
+      treeOffscreen.height = loveTree.height;
+      treeContext.setTransform(treeScale, 0, 0, treeScale, 0, 0);
+      treeOffscreenContext.setTransform(treeScale, 0, 0, treeScale, 0, 0);
+      treeOffscreenContext.clearRect(0, 0, treeWidth, treeHeight);
+      treeOffscreenContext.lineCap = "round";
+
+      const insideHeart = (x, y) => {
+        const u = (x - treeCenterX) / treeRadius / .9;
+        const v = (treeCenterY - y) / treeRadius / .9;
+        const a = u * u + v * v - 1;
+        return a * a * a - u * u * v * v * v <= 0;
+      };
+
+      const limb = (x0, y0, qx, qy, x1, y1, widthStart, widthEnd) => {
+        const points = [];
+        for (let index = 0; index <= 36; index += 1) {
+          const t = index / 36;
+          const inverse = 1 - t;
+          points.push([
+            inverse * inverse * x0 + 2 * inverse * t * qx + t * t * x1,
+            inverse * inverse * y0 + 2 * inverse * t * qy + t * t * y1,
+            widthStart + (widthEnd - widthStart) * t
+          ]);
+        }
+
+        treeOffscreenContext.strokeStyle = "#6b2d0d";
+        for (let index = 1; index < points.length; index += 1) {
+          treeOffscreenContext.lineWidth = points[index][2];
+          treeOffscreenContext.beginPath();
+          treeOffscreenContext.moveTo(points[index - 1][0], points[index - 1][1]);
+          treeOffscreenContext.lineTo(points[index][0], points[index][1]);
+          treeOffscreenContext.stroke();
+        }
+
+        if (widthStart > treeRadius * .035) {
+          treeOffscreenContext.strokeStyle = "#a45a26";
+          for (let index = 2; index < points.length - 2; index += 1) {
+            const width = points[index][2];
+            treeOffscreenContext.lineWidth = width * .2;
+            treeOffscreenContext.beginPath();
+            treeOffscreenContext.moveTo(points[index - 1][0] - width * .2, points[index - 1][1]);
+            treeOffscreenContext.lineTo(points[index][0] - width * .2, points[index][1]);
+            treeOffscreenContext.stroke();
+          }
+        }
+      };
+
+      const branches = [];
+      const growBranch = (x, y, angle, length, width, depth) => {
+        const endX = x + Math.sin(angle) * length;
+        const endY = y - Math.cos(angle) * length;
+        const bend = (Math.random() - .5) * length * .3;
+        if (depth <= 4 && !insideHeart(endX, endY)) return;
+        const controlX = (x + endX) / 2 + Math.cos(angle) * bend;
+        const controlY = (y + endY) / 2 + Math.sin(angle) * bend;
+        branches.push([x, y, controlX, controlY, endX, endY, width, width * .66]);
+        if (depth <= 0) return;
+
+        const spread = depth >= 4 ? .55 : .46;
+        const nextLength = () => length * (.76 + Math.random() * .06);
+        growBranch(endX, endY, angle - spread + (Math.random() - .5) * .15,
+          nextLength(), width * .66, depth - 1);
+        growBranch(endX, endY, angle + spread + (Math.random() - .5) * .15,
+          nextLength(), width * .66, depth - 1);
+        if (depth >= 3) {
+          growBranch(endX, endY, angle + (Math.random() - .5) * .2,
+            length * .62, width * .5, depth - 2);
+        }
+      };
+
+      const branchY = treeCenterY + treeRadius * .78;
+      growBranch(treeCenterX, branchY, -.55, treeRadius * .55, treeRadius * .1, 4);
+      branches.slice().forEach((branch) => {
+        branches.push([
+          2 * treeCenterX - branch[0], branch[1],
+          2 * treeCenterX - branch[2], branch[3],
+          2 * treeCenterX - branch[4], branch[5],
+          branch[6], branch[7]
+        ]);
+      });
+      growBranch(treeCenterX, branchY, 0, treeRadius * .5, treeRadius * .09, 3);
+      branches.sort((first, second) => second[6] - first[6]);
+
+      limb(
+        treeCenterX - treeRadius * .02, treeBase - treeRadius * .14,
+        treeCenterX - treeRadius * .05, treeBase - treeRadius * .02,
+        treeCenterX - treeRadius * .2, treeBase + 4,
+        treeRadius * .085, treeRadius * .03
+      );
+      limb(
+        treeCenterX + treeRadius * .02, treeBase - treeRadius * .14,
+        treeCenterX + treeRadius * .06, treeBase - treeRadius * .02,
+        treeCenterX + treeRadius * .21, treeBase + 4,
+        treeRadius * .085, treeRadius * .03
+      );
+      limb(
+        treeCenterX, treeBase + 6,
+        treeCenterX - treeRadius * .1, (treeBase + branchY) / 2 + treeRadius * .05,
+        treeCenterX, branchY,
+        treeRadius * .2, treeRadius * .11
+      );
+      branches.forEach((branch) => limb(...branch));
+
+      treePoints = [];
+      fallingPetals = [];
+      const count = wide ? 360 : 260;
+      const pickHeartPoint = () => {
+        for (;;) {
+          const x = Math.random() * 2.4 - 1.2;
+          const y = Math.random() * 2.5 - 1.2;
+          const a = x * x + y * y - 1;
+          if (a * a * a - x * x * y * y * y <= 0) {
+            return [treeCenterX + x * treeRadius, treeCenterY - y * treeRadius];
+          }
+        }
+      };
+
+      while (treePoints.length < count) {
+        let bestPoint = null;
+        let bestDistance = -1;
+        for (let candidate = 0; candidate < 8; candidate += 1) {
+          const point = pickHeartPoint();
+          let nearestDistance = Infinity;
+          for (let index = 0; index < treePoints.length; index += 1) {
+            const dx = treePoints[index].x - point[0];
+            const dy = treePoints[index].y - point[1];
+            nearestDistance = Math.min(nearestDistance, dx * dx + dy * dy);
+          }
+          if (nearestDistance > bestDistance) {
+            bestDistance = nearestDistance;
+            bestPoint = point;
+          }
+        }
+        treePoints.push({
+          x: bestPoint[0],
+          y: bestPoint[1],
+          sprite: treeSprites[Math.floor(Math.random() * treeSprites.length)],
+          size: treeRadius * (.14 + Math.random() * .055),
+          rotation: (Math.random() - .5) * 1.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      treePoints.sort((first, second) => second.y - first.y);
+    };
+
+    const drawLoveTree = (now) => {
+      const elapsed = now - treeStartTime;
+      window.requestAnimationFrame(drawLoveTree);
+      treeContext.setTransform(treeScale, 0, 0, treeScale, 0, 0);
+      treeContext.clearRect(0, 0, treeWidth, treeHeight);
+
+      const windSway = Math.sin(elapsed / 2200) * .014 +
+        Math.sin(elapsed / 3700) * .005;
+      treeContext.save();
+      treeContext.translate(treeCenterX, treeBase);
+      treeContext.rotate(windSway);
+      treeContext.translate(-treeCenterX, -treeBase);
+
+      const trunkProgress = Math.min(1, elapsed / 3500);
+      const canopyTop = treeCenterY - treeRadius * 1.05;
+      const revealTop = treeBase - (treeBase - canopyTop) *
+        (1 - Math.pow(1 - trunkProgress, 2));
+      treeContext.save();
+      treeContext.beginPath();
+      treeContext.rect(0, revealTop, treeWidth, treeHeight - revealTop);
+      treeContext.clip();
+      treeContext.drawImage(treeOffscreen, 0, 0, treeWidth, treeHeight);
+      treeContext.restore();
+
+      const bloomProgress = Math.max(0, Math.min(1, (elapsed - 2200) / 6000));
+      const visiblePoints = Math.floor(treePoints.length * (1 - Math.pow(1 - bloomProgress, 2)));
+      for (let index = 0; index < visiblePoints; index += 1) {
+        const heart = treePoints[index];
+        const sway = Math.sin(elapsed / 1100 + heart.phase) * 1.6;
+        const flutter = Math.sin(elapsed / 1700 + heart.phase) * .035;
+        treeContext.save();
+        treeContext.translate(heart.x + sway, heart.y + Math.cos(elapsed / 1300 + heart.phase) * .5);
+        treeContext.rotate(heart.rotation + flutter);
+        treeContext.drawImage(
+          heart.sprite,
+          -heart.size / 2, -heart.size / 2,
+          heart.size, heart.size
+        );
+        treeContext.restore();
+      }
+      treeContext.restore();
+      treeContext.setTransform(treeScale, 0, 0, treeScale, 0, 0);
+
+      if (bloomProgress > .4 && Math.random() < .07) {
+        const heart = treePoints[Math.floor(Math.random() * visiblePoints)];
+        if (heart.y < treeCenterY + treeRadius * .6) {
+          fallingPetals.push({
+            x: heart.x,
+            y: heart.y,
+            speed: .4 + Math.random() * .6,
+            phase: Math.random() * Math.PI * 2,
+            size: 8 + Math.random() * 6,
+            sprite: heart.sprite
+          });
+        }
+      }
+
+      for (let index = fallingPetals.length - 1; index >= 0; index -= 1) {
+        const petal = fallingPetals[index];
+        petal.phase += .03;
+        petal.y += petal.speed;
+        petal.x += Math.sin(petal.phase) * .6;
+        const alpha = Math.min(1, (treeHeight - petal.y) / (treeHeight * .25));
+        if (alpha <= 0) {
+          fallingPetals.splice(index, 1);
+          continue;
+        }
+        treeContext.globalAlpha = alpha;
+        treeContext.drawImage(petal.sprite, petal.x, petal.y, petal.size, petal.size);
+      }
+      treeContext.globalAlpha = 1;
+    };
+
+    const createFloatingMessage = () => {
+      const message = document.createElement("div");
+      message.className = "floating-message";
+      message.textContent = lovePhrases[Math.floor(Math.random() * lovePhrases.length)];
+      const isNarrow = window.innerWidth <= 700;
+      if (isNarrow) {
+        const mobileSlots = [
+          { left: 4, top: 36 },
+          { left: 4, top: 43 },
+          { left: 4, top: 50 }
+        ];
+        const slot = mobileSlots[mobileMessageIndex % mobileSlots.length];
+        mobileMessageIndex += 1;
+        message.style.left = `${slot.left}vw`;
+        message.style.top = `${slot.top}vh`;
+      } else {
+        const wideSlots = [
+          { left: 5, top: 20 },
+          { left: 13, top: 32 },
+          { left: 5, top: 44 }
+        ];
+        const slot = wideSlots[wideMessageIndex % wideSlots.length];
+        wideMessageIndex += 1;
+        message.style.left = `${slot.left}vw`;
+        message.style.top = `${slot.top}vh`;
+      }
+      floatingMessages.append(message);
+      window.setTimeout(() => message.remove(), 5100);
+    };
+
+    const updateLoveClock = () => {
+      const now = new Date();
+      const elapsed = Math.max(0, now.getTime() - START.getTime());
+      const totalSeconds = Math.floor(elapsed / 1000);
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const startDay = Date.UTC(START.getFullYear(), START.getMonth(), START.getDate());
+      document.querySelector("#love-days").textContent = Math.max(
+        0, Math.floor((today - startDay) / 86400000)
+      );
+      document.querySelector("#love-hours").textContent = String(Math.floor(totalSeconds / 3600) % 24).padStart(2, "0");
+      document.querySelector("#love-minutes").textContent = String(Math.floor(totalSeconds / 60) % 60).padStart(2, "0");
+      document.querySelector("#love-seconds").textContent = String(totalSeconds % 60).padStart(2, "0");
+    };
+
+    const startExperience = () => {
+      if (experienceStarted) return;
+      experienceStarted = true;
+      introScreen.classList.add("is-leaving");
+      window.setTimeout(() => { introScreen.hidden = true; }, 700);
+      createDecorations();
+      resizeLoveTree();
+      treeStartTime = performance.now();
+      window.requestAnimationFrame(drawLoveTree);
+      createFloatingMessage();
+      window.setInterval(createFloatingMessage, 2200);
+      updateLoveClock();
+      window.setInterval(updateLoveClock, 1000);
+      window.setTimeout(() => loveCounter.classList.add("is-visible"), 7000);
+
+      if (musicAudio.paused && location.protocol !== "file:") {
+        musicAudio.play().catch((error) => {
+          if (error.name !== "NotAllowedError") {
+            setMusicState(false, `Không phát được bài nhạc: ${error.message}`);
+            console.error("Không thể phát nhạc khi mở trang:", error);
+          }
+        });
+      }
+    };
+
+    introScreen.addEventListener("click", startExperience);
+    window.addEventListener("resize", () => {
+      if (!experienceStarted) return;
+      resizeLoveTree();
+    });
+
     document.querySelector("#theme-button").addEventListener("click", (event) => {
       const button = event.currentTarget;
       const isDark = document.body.dataset.theme !== "dark";
@@ -1095,17 +1926,19 @@
       button.setAttribute("aria-pressed", String(isDark));
     });
 
-    decorations.forEach((decoration, index) => {
-      const sparkle = document.createElement("span");
-      sparkle.className = "sparkle";
-      sparkle.setAttribute("aria-hidden", "true");
-      sparkle.textContent = decoration;
-      sparkle.style.left = `${8 + ((index * 17) % 87)}%`;
-      sparkle.style.setProperty("--duration", `${8 + (index % 4) * 2}s`);
-      sparkle.style.setProperty("--delay", `${-index * 1.7}s`);
-      sparkle.style.fontSize = `${16 + (index % 3) * 8}px`;
-      document.body.append(sparkle);
-    });
+    const createDecorations = () => {
+      decorations.forEach((decoration, index) => {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.setAttribute("aria-hidden", "true");
+        sparkle.textContent = decoration;
+        sparkle.style.left = `${8 + ((index * 17) % 87)}%`;
+        sparkle.style.setProperty("--duration", `${8 + (index % 4) * 2}s`);
+        sparkle.style.setProperty("--delay", `${-index * 1.7}s`);
+        sparkle.style.fontSize = `${16 + (index % 3) * 8}px`;
+        document.body.append(sparkle);
+      });
+    };
 
     yesButton.addEventListener("click", () => {
       reply.textContent = "Trời đất ơi, em làm tim anh nở hoa mất rồi! Bữa mô hai đứa mình đi chơi nghe? 🌸";
@@ -1166,9 +1999,25 @@
     letterButton.addEventListener("click", () => {
       const isExpanded = letterButton.getAttribute("aria-expanded") === "true";
       letterButton.setAttribute("aria-expanded", String(!isExpanded));
-      letterButton.textContent = isExpanded ? "Mở thư bí mật 💌" : "Gấp thư lại 💌";
-      secretLetter.hidden = isExpanded;
-      if (!isExpanded) showLetterPage();
+      letterModal.hidden = isExpanded;
+      if (!isExpanded) {
+        showLetterPage();
+        letterClose.focus();
+      }
+    });
+
+    const closeLetter = () => {
+      letterModal.hidden = true;
+      letterButton.setAttribute("aria-expanded", "false");
+      letterButton.focus();
+    };
+
+    letterClose.addEventListener("click", closeLetter);
+    letterModal.addEventListener("click", (event) => {
+      if (event.target === letterModal) closeLetter();
+    });
+    letterModal.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLetter();
     });
 
     document.querySelector("#letter-previous").addEventListener("click", () => {
