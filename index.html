@@ -1600,6 +1600,7 @@
     const treeOffscreenContext = treeOffscreen.getContext("2d");
     let treePoints = [];
     let fallingPetals = [];
+    let lightMotes = [];
     let treeWidth = 0;
     let treeHeight = 0;
     let treeScale = 1;
@@ -1611,6 +1612,7 @@
     let experienceStarted = false;
     let mobileMessageIndex = Math.floor(Math.random() * 3);
     let wideMessageIndex = Math.floor(Math.random() * 3);
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const resizeLoveTree = () => {
       treeWidth = window.innerWidth;
@@ -1768,6 +1770,15 @@
         });
       }
       treePoints.sort((first, second) => second.y - first.y);
+      lightMotes = Array.from({ length: 18 }, () => {
+        const point = treePoints[Math.floor(Math.random() * treePoints.length)];
+        return {
+          x: point.x,
+          y: point.y,
+          phase: Math.random() * Math.PI * 2,
+          radius: 1 + Math.random() * 1.5
+        };
+      });
     };
 
     const drawLoveTree = (now) => {
@@ -1808,6 +1819,56 @@
           -heart.size / 2, -heart.size / 2,
           heart.size, heart.size
         );
+        treeContext.restore();
+      }
+
+      lightMotes.forEach((mote) => {
+        const pulse = motionPreference.matches
+          ? .45
+          : (Math.sin(elapsed / 520 + mote.phase) + 1) / 2;
+        const x = mote.x + Math.sin(elapsed / 1700 + mote.phase) * 4;
+        const y = mote.y + Math.cos(elapsed / 1900 + mote.phase) * 4;
+        treeContext.globalAlpha = .18 + pulse * .72;
+        treeContext.fillStyle = "#fff6cf";
+        treeContext.shadowColor = "rgba(255, 242, 174, .9)";
+        treeContext.shadowBlur = 5 + pulse * 8;
+        treeContext.beginPath();
+        treeContext.arc(x, y, mote.radius * (.7 + pulse * .7), 0, Math.PI * 2);
+        treeContext.fill();
+        if (pulse > .72) {
+          const ray = 2 + pulse * 2;
+          treeContext.shadowBlur = 0;
+          treeContext.strokeStyle = "#fffbe8";
+          treeContext.lineWidth = 1;
+          treeContext.beginPath();
+          treeContext.moveTo(x, y - ray);
+          treeContext.lineTo(x, y + ray);
+          treeContext.moveTo(x - ray, y);
+          treeContext.lineTo(x + ray, y);
+          treeContext.stroke();
+        }
+      });
+      if (!motionPreference.matches && bloomProgress > .7) {
+        const sweepAngle = (elapsed % 9000) / 9000 * Math.PI * 2;
+        treeContext.save();
+        treeContext.globalCompositeOperation = "screen";
+        for (let trail = 10; trail >= 0; trail -= 1) {
+          const angle = sweepAngle - trail * .055;
+          const shapeX = 16 * Math.pow(Math.sin(angle), 3);
+          const shapeY = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle) -
+            2 * Math.cos(3 * angle) - Math.cos(4 * angle);
+          const x = treeCenterX + shapeX * treeRadius * (.9 / 16);
+          const y = treeCenterY - (shapeY + 2.5) * treeRadius * (.9 / 16);
+          const radius = treeRadius * (.2 - trail * .012);
+          const opacity = .28 * (1 - trail / 11);
+          const glow = treeContext.createRadialGradient(x, y, 0, x, y, radius);
+          glow.addColorStop(0, `rgba(255, 239, 177, ${opacity})`);
+          glow.addColorStop(1, "rgba(255, 239, 177, 0)");
+          treeContext.fillStyle = glow;
+          treeContext.beginPath();
+          treeContext.arc(x, y, radius, 0, Math.PI * 2);
+          treeContext.fill();
+        }
         treeContext.restore();
       }
       treeContext.restore();
@@ -1887,9 +1948,34 @@
       document.querySelector("#love-seconds").textContent = String(totalSeconds % 60).padStart(2, "0");
     };
 
-    const startExperience = () => {
+    const createOpeningBurst = (x, y) => {
+      if (motionPreference.matches) return;
+      const symbols = ["💗", "✨", "🌸", "💕", "⭐"];
+      for (let index = 0; index < 18; index += 1) {
+        const angle = (Math.PI * 2 * index) / 18;
+        const distance = 55 + Math.random() * 95;
+        const particle = document.createElement("span");
+        particle.className = "burst-heart";
+        particle.setAttribute("aria-hidden", "true");
+        particle.textContent = symbols[index % symbols.length];
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+        particle.style.setProperty("--r", `${Math.random() * 50 - 25}deg`);
+        particle.style.fontSize = `${14 + Math.random() * 13}px`;
+        document.body.append(particle);
+        particle.addEventListener("animationend", () => particle.remove(), { once: true });
+      }
+    };
+
+    const startExperience = (event) => {
       if (experienceStarted) return;
       experienceStarted = true;
+      createOpeningBurst(
+        event.clientX || window.innerWidth / 2,
+        event.clientY || window.innerHeight / 2
+      );
       introScreen.classList.add("is-leaving");
       window.setTimeout(() => { introScreen.hidden = true; }, 700);
       createDecorations();
